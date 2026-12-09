@@ -10,6 +10,8 @@ Open this folder in Claude Code, then:
     /find-buyers denim brands | Germany, UK, Netherlands | 15
     /find-buyers kidswear | Japan, South Korea | 10
     /follow-up
+    /hot-buyers     (buyers who agreed / asked for details / sent their details)
+    /daily-run      (what the scheduled job runs every weekday)
 
 ## Flow
 1. buyer-researcher: finds companies (Apollo, Snov.io, trade-show lists) and adds dated buying signals
