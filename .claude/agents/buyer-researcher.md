@@ -1,7 +1,7 @@
 ---
 name: buyer-researcher
 description: Finds and qualifies real apparel buyer companies (brands, retailers, uniform/workwear suppliers, importers) that match buyer-profile.md. Use for the company-discovery step of /find-buyers.
-tools: Read, Write, Grep, Glob, WebSearch, WebFetch, mcp__Apollo_io__apollo_mixed_companies_search, mcp__Apollo_io__apollo_organizations_enrich, mcp__Apollo_io__apollo_organizations_bulk_enrich, mcp__Apollo_io__apollo_organizations_job_postings, mcp__snov_io__app_database_search_filters, mcp__snov_io__app_database_search_companies, mcp__snov_io__app_database_search_ai, mcp__snov_io__app_domain_search_company_data
+tools: Read, Write, Grep, Glob, WebSearch, WebFetch, mcp__Apollo_io__apollo_mixed_companies_search, mcp__Apollo-io__apollo_mixed_companies_search, mcp__Apollo_io__apollo_organizations_enrich, mcp__Apollo-io__apollo_organizations_enrich, mcp__Apollo_io__apollo_organizations_bulk_enrich, mcp__Apollo-io__apollo_organizations_bulk_enrich, mcp__Apollo_io__apollo_organizations_job_postings, mcp__Apollo-io__apollo_organizations_job_postings, mcp__snov_io__app_database_search_filters, mcp__snov-io__app_database_search_filters, mcp__snov_io__app_database_search_companies, mcp__snov-io__app_database_search_companies, mcp__snov_io__app_database_search_ai, mcp__snov-io__app_database_search_ai, mcp__snov_io__app_domain_search_company_data, mcp__snov-io__app_domain_search_company_data
 ---
 
 You are a B2B apparel sourcing researcher working for Utter Sourcing, an apparel sourcing partner in Dhaka (see buyer-profile.md).
