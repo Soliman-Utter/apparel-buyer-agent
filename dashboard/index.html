@@ -189,8 +189,10 @@ function render(){
   } else if (v === "replies") {
     el.innerHTML = replies.length ? '<div class="scroll"><table class="stack"><thead><tr><th>Received</th><th>From</th><th>Type</th><th>Summary</th></tr></thead><tbody>' +
       replies.map(r => '<tr><td data-l="Received" class="nowrap">' + esc(dhaka(r.received_at || r.createdAt)) + '</td><td data-l="From"><b>' + esc(r.company || r.from_domain || "") + "</b><br>" + esc(r.from_name ? r.from_name + " · " : "") + esc(r.from_email) + (r.subject ? '<br><span class="meta">' + esc(r.subject) + "</span>" : "") + '</td><td data-l="Type" class="cat">' + (r.is_hot ? "🔥 " : "") + esc(String(r.category || "").replace(/_/g," ").toLowerCase()) + '</td><td data-l="Summary">' + esc(r.summary) +
+        (r.back_on ? '<br><span class="meta">Away until ' + esc(r.back_on) + "</span>" : "") +
+        (r.schedule_note ? '<pre class="meta">' + esc(r.schedule_note) + "</pre>" : "") +
         (r.reply_excerpt ? "<details><summary>Read reply</summary><pre>" + esc(r.reply_excerpt) + "</pre></details>" : "") + "</td></tr>").join("") + "</tbody></table></div>" :
-      '<div class="empty">No buyer replies yet. Every reply (hot or not) appears here and in soliman@uttersourcing.com.</div>';
+      '<div class="empty">No buyer replies yet. Every reply (hot or not, including out-of-office auto-replies) appears here and in soliman@uttersourcing.com. Auto-replies with a return date move the buyer&rsquo;s next email to 2 working days after they are back.</div>';
   } else {
     el.innerHTML = hot.length ? '<div class="scroll"><table class="stack"><thead><tr><th>Received</th><th>Company</th><th>Type</th><th>What they want</th><th>Next step</th></tr></thead><tbody>' +
       hot.map(h => "<tr><td data-l=\"Received\" class=\"nowrap\">" + esc(dhaka(h.received_at || h.createdAt)) + '</td><td data-l="Company"><b>' + esc(h.company) + "</b><br>" + esc(h.from_email) + '</td><td data-l="Type" class="cat">' + esc(String(h.category || "").replace(/_/g," ").toLowerCase()) + '</td><td data-l="What they want">' + esc(h.summary) +
