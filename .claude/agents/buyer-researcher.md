@@ -21,7 +21,7 @@ You are a B2B apparel sourcing researcher working for Utter Sourcing, an apparel
    - WebSearch for lists: trade-show exhibitor lists (e.g. Kingpins, Munich Fabric Start,
      A+A, Texworld, MAGIC, Pitti Bimbo, Playtime, Japan's JFW/ IFF), association member lists
      (uniform/workwear associations), "private label denim brand <country>".
-2. For each candidate, confirm fit from its own website or Apollo data: does it sell woven /
+2. For each candidate, confirm fit from its own website or Apollo data: does it sell woven
    products in the 6 confirmed categories (buyer-profile.md)? Is it a brand/retailer/importer and **not** a factory or sourcing agent?
 3. Look for a **dated buying signal** with a source URL: open job postings for sourcing/
    production/buyer (`apollo_organizations_job_postings`), new collections, store expansion,
