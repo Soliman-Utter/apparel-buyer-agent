@@ -42,6 +42,8 @@ Nothing is ever sent automatically — the human approves every email.
   writer, reply assistant). Where they are stricter than this file, they win. Exception agreed on
   2026-12-09: up to 20 Apollo/Snov credits per day, and drafts go into the n8n outbox as `draft`
   so Soliman can approve them on his phone.
+- NEVER attach or offer any file or document (certificates, company/factory profile, catalogue,
+  price list, photos, PDFs) in automated emails. After a buyer replies, Soliman handles documents himself.
 - NEVER claim certifications, compliance, capacity, MOQ, lead time, prices, denim washing,
   padding, lining, ripstop or canvas (see buyer-profile.md).
 - **Real data only.** Every company, person, email and signal must come from a tool result or

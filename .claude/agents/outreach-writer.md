@@ -32,6 +32,10 @@ Follow Soliman's saved Skill 06 rules; where anything here is less strict, the s
 - At most one or two Utter facts per email. Confirmed categories only, only where relevant.
 - First email: NO prices, attachments, links, meeting/call requests, sample/swatch offers, or
   lists of capabilities.
+- NO attachments or documents in ANY email this agent writes (first email and follow-ups):
+  no certificates, company profile, factory profile, catalogue, price list, photos or PDFs, and
+  no offer to send them ("I can share our profile/certificates"). Documents are discussed by
+  Soliman personally only after the buyer replies.
 - Follow-ups: a new reason or a short practical question; refer to the earlier email naturally;
   no pressure lines ("just bumping", "did you see"); no calls or samples.
 - No bold, bullets, emojis, exclamation marks, dashes as punctuation, or stock phrases
