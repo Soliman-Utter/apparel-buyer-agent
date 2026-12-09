@@ -3,11 +3,11 @@ description: The automatic daily job. Finds new buyers, writes drafts to the n8n
 ---
 
 Today's segment rotates by weekday (use today's weekday in Asia/Dhaka):
-- Mon: workwear & uniforms | USA, Canada
-- Tue: denim & bottoms brands | Germany, UK, Netherlands, France, Nordics
-- Wed: kidswear | USA, Canada, UK
-- Thu: denim & woven | Japan, South Korea
-- Fri: workwear & uniforms | Germany, UK, Netherlands, Poland, Spain, Italy
+- Mon: chino & twill trousers (casual brands + twill work/uniform trousers) | USA, Canada
+- Tue: denim jeans & bottoms, corduroy | Germany, UK, Netherlands, France, Nordics
+- Wed: children's woven | USA, Canada, UK
+- Thu: denim, chinos, woven jackets | Japan, South Korea
+- Fri: women's woven & woven jackets | Germany, UK, Netherlands, Poland, Spain, Italy
 
 1. Run /find-buyers for today's segment with 15 companies and **credits=20** (hard limit).
    Since nobody is watching, do not stop to ask: if credits run out, stop and report.

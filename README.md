@@ -20,9 +20,9 @@ Open this folder in Claude Code, then:
 4. **You** change rows to `approved`. The n8n Sender sends them on weekdays (max 5 every 30 min) with your signature.
 5. n8n Reply Watcher alerts you to replies and cancels that buyer's follow-ups.
 
-## Before the first real run
-Fill in certifications, capacity, MOQ, lead time and proof points in `buyer-profile.md`.
-The agent will not make these up, so emails are weaker without them.
+## What emails may say
+Only what Soliman's saved Utter Sourcing rules allow (see buyer-profile.md): no certifications,
+capacity, MOQ, lead time or prices until Soliman adds current documents there.
 
 ## Automatic mode
 - **n8n Reply Watcher** (always on): Claude reads every buyer reply. Hot buyers go to the

@@ -1,22 +1,29 @@
 # Buyer Profile (ICP) — edit this file, the agent reads it every run
 
-## About us (the seller) — FILL IN
-- Company name: Utter Sourcing
-- Country / city: Dhaka, Bangladesh (House#768, Road#10, Avenue#6, Mirpur DOHS)
-- Website: https://www.uttersourcing.com
-- Sender name & title: Soliman Hossin, Managing Partner
-- Certifications: <e.g. BSCI, WRAP, OEKO-TEX, GOTS, ISO 9001, Sedex>
-- Capacity: <e.g. 300,000 pcs/month>
-- MOQ: <e.g. 1,000 pcs per style / 500 per color>
-- Lead time: <e.g. 60–75 days after PP approval>
-- Proof points: <e.g. "supply 3 EU uniform brands since 2019", in-house wash plant, laser finishing>
+## About us (the seller) — from Soliman's saved Utter Sourcing rules
+- Company: Utter Sourcing, Dhaka, Bangladesh (House#768, Road#10, Avenue#6, Mirpur DOHS) · www.uttersourcing.com
+- Sender: Soliman Hossin, Managing Partner
+- **Use this wording:** "Utter Sourcing is an apparel sourcing and production partner based in Dhaka,
+  Bangladesh. It coordinates woven-garment production through partner factories in Bangladesh, and
+  its China office supports fabric sourcing, fabric development and quality control."
+- Utter does **not** own factories. Never imply ownership or that every factory makes every product.
+  Never call Utter a "buying house" or a US importer of record.
 
-## Products we sell
-1. Woven: shirts, blouses, chinos, cargo, trousers
-2. Denim: jeans, jackets, shorts, skirts (incl. washes/laser finishing)
-3. Bottoms: trousers, shorts, joggers (woven)
-4. Kidswear: woven and denim for kids/baby
-5. Workwear & uniforms: work trousers, coveralls, hi-vis, corporate/hospitality/school uniforms
+## NEVER claim or imply (no documents on file)
+Certifications or compliance status (BSCI/amfori, OEKO-TEX, SMETA/Sedex, WRAP, Accord/RSC, GOTS,
+organic/recycled standards), capacity, MOQ, lead time, prices, denim washing, padding, lining,
+ripstop, canvas. No generic claims ("high quality", "competitive price", "reliable partner",
+"one-stop solution", "trusted by leading brands"). If a buyer asks about any of these →
+[SOLIMAN TO CONFIRM: ...]. Update this section only when Soliman gives current documents/facts.
+
+## Confirmed categories (the ONLY ones that may be offered)
+1. Denim jeans and bottoms (no washing-led claims)
+2. Chino and twill trousers (incl. twill work/uniform trousers — never canvas or ripstop)
+3. Corduroy garments
+4. Woven jackets (no padded or lined jackets)
+5. Women's woven garments (no dresses)
+6. Children's woven garments
+Not offered: men's woven shirts (not a priority), woven dresses, knitwear, activewear.
 
 ## Target markets (priority order)
 1. USA, Canada
@@ -24,17 +31,19 @@
 3. Japan, South Korea
 
 ## Target company types
-- Fashion / denim brands that outsource production (private label or own brand)
-- Retailers & department stores with private-label programs
-- Kidswear brands and retailers
-- Workwear brands, uniform suppliers, corporate-wear / PPE distributors
-- Importers, wholesalers, sourcing agents, trading houses (esp. Japan/Korea)
+- Denim, casual and fashion brands that outsource woven production (own brand or private label)
+- Retailers & department stores with private-label woven programs
+- Kidswear brands and retailers (woven)
+- Workwear / uniform companies ONLY for twill or chino trousers (skip canvas/ripstop/hi-vis-led ranges)
+- Importers, wholesalers, trading houses (esp. Japan/Korea)
 
 Size filter: 20–5,000 employees (or revenue ≥ $5M). Skip giant retailers that only buy through
 buying offices unless we find a named sourcing contact.
 
 ## Exclude
-- Other manufacturers / factories in Asia (competitors), unless they are a trading/sourcing office in the target market
+- Other sourcing agents or factories; knit-only, activewear, swimwear, lingerie, footwear/accessories-only
+- Luxury houses with in-house EU production; buyers whose range depends on unconfirmed capabilities
+  (canvas workwear, washing-led denim, padded/lined outerwear, dresses)
 - Print-on-demand, dropshipping, single-person Etsy shops
 - Companies in `data/do-not-contact.csv`
 - Anyone already in `data/buyers.csv` (dedupe by domain + email)
@@ -55,7 +64,7 @@ buying offices unless we find a named sourcing contact.
 - Imports woven/denim from Asia already (import records, "Made in Bangladesh/Pakistan/Vietnam" on product pages)
 
 ## Scoring (0–100)
-- Product fit (sells woven/denim/bottoms/kids/workwear): 0–30
+- Product fit (share of range in the 6 confirmed categories; unconfirmed capabilities don't count): 0–30
 - Market fit (target country): 0–15
 - Size fit: 0–15
 - Contact quality (verified email, right title): 0–20

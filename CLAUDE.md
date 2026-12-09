@@ -1,7 +1,7 @@
 # Apparel Buyer Marketing Agent
 
-This project finds **real, verified apparel buyers** (woven, denim, bottoms, kidswear,
-workwear/uniforms) in USA/Canada, EU/UK and Japan/Korea, and drafts personalized outreach.
+This project finds **real, verified apparel buyers** for Utter Sourcing's 6 confirmed woven
+categories (see buyer-profile.md) in USA/Canada, EU/UK and Japan/Korea, and drafts personalized outreach.
 Nothing is ever sent automatically — the human approves every email.
 
 ## Always read first
@@ -38,6 +38,12 @@ Nothing is ever sent automatically — the human approves every email.
 - Claude only ever writes `status=draft`. Soliman changes it to `approved` to send.
 
 ## Hard rules
+- Follow Soliman's saved Utter Sourcing skills (buyer finder, decision-maker finder, outreach
+  writer, reply assistant). Where they are stricter than this file, they win. Exception agreed on
+  2026-12-09: up to 20 Apollo/Snov credits per day, and drafts go into the n8n outbox as `draft`
+  so Soliman can approve them on his phone.
+- NEVER claim certifications, compliance, capacity, MOQ, lead time, prices, denim washing,
+  padding, lining, ripstop or canvas (see buyer-profile.md).
 - **Real data only.** Every company, person, email and signal must come from a tool result or
   an opened web source. Never invent names, emails, titles or news. If a field is unknown, leave
   it blank and say so.
@@ -47,8 +53,8 @@ Nothing is ever sent automatically — the human approves every email.
 - **Never send** email, never start a sequence/campaign, never send LinkedIn messages. Drafts only.
 - Before any credit-consuming call (email reveal, enrichment, verification), state the estimated
   credits and respect the credit limit in the run request (default **20 per day**).
-- Respect GDPR/UK-GDPR for EU/UK contacts: business emails only, B2B legitimate-interest
-  wording, include an opt-out line in every email. CAN-SPAM for US: real postal address + opt-out.
+- Business emails only. Opt-out / transparency wording is pending Soliman's decision: never
+  write it; mark drafts "TRANSPARENCY WORDING PENDING".
 - Dedupe by company domain and by email against `data/buyers.csv`.
 
 ## CSV schema — `data/buyers.csv`
