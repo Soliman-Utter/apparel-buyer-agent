@@ -55,7 +55,7 @@ It runs locally for free. It is **not deployed**. Hosting is Soliman's decision 
 | `nodemailer` | 0 |
 | `fetch(` | 0 |
 | `XMLHttpRequest`, `axios`, `WebSocket`, `sendBeacon`, `EventSource` | 0 |
-| `send` (whole word) | 19 lines. All are labels, comments or the status name `approved_to_send`. None is code that sends anything. |
+| `send` (whole word) | 21 lines. All are labels, comments or the status name `approved_to_send`. None is code that sends anything. |
 
 Decisions are stored in this browser only (`localStorage`, key `utter_buyer_dashboard_demo_v1`).
 
