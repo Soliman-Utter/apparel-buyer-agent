@@ -21,3 +21,11 @@ Open this folder in Claude Code, then:
 ## Before the first real run
 Fill in certifications, capacity, MOQ, lead time and proof points in `buyer-profile.md`.
 The agent will not make these up, so emails are weaker without them.
+
+## Automatic mode
+- **n8n Reply Watcher** (always on): Claude reads every buyer reply. Hot buyers go to the
+  `hot_buyers` table and you get a "🔥 HOT BUYER" email straight away.
+- **Claude Code scheduled task** (weekdays): runs `/daily-run`. It finds new buyers, adds drafts to
+  `buyer_outreach_outbox` as `draft`, writes the hot-buyer report and pushes everything here.
+- **You**: mark drafts `approved`. The Sender emails them between 10:00 and 11:39 in the buyer's
+  own time zone (if you approve after the window, it goes out at the next Sender run).

@@ -6,7 +6,7 @@ argument-hint: denim brands | USA, Canada | 20 | credits=50
 Run the apparel buyer pipeline for: **$ARGUMENTS**
 
 Defaults if missing: segment = all products in buyer-profile.md, countries = all target markets,
-count = 20 companies, credits = 50, gmail_drafts = no.
+count = 15 companies, credits = 20, gmail_drafts = no.
 
 Steps (follow CLAUDE.md hard rules):
 1. Read `buyer-profile.md`, `data/buyers.csv`, `data/do-not-contact.csv`. If the "About us"

@@ -27,6 +27,9 @@ Nothing is ever sent automatically — the human approves every email.
   signature and BCCs the company mailbox. Marks rows `sent` or `failed`.
 - **Utter Sourcing – Buyer Reply Watcher**: watches the inbox and alerts Soliman on a buyer reply.
   It also cancels that buyer's pending follow-ups.
+- Reply Watcher also runs Claude on every reply. Hot buyers (AGREED_TO_WORK,
+  ASKED_PRODUCT_DETAILS, SHARED_THEIR_PRODUCT_DETAILS) are saved to the n8n table `hot_buyers`
+  and trigger a 🔥 HOT BUYER email to Soliman.
 - Claude only ever writes `status=draft`. Soliman changes it to `approved` to send.
 
 ## Hard rules
@@ -38,7 +41,7 @@ Nothing is ever sent automatically — the human approves every email.
   but mark `risky`; `invalid`/`unknown` → drop.
 - **Never send** email, never start a sequence/campaign, never send LinkedIn messages. Drafts only.
 - Before any credit-consuming call (email reveal, enrichment, verification), state the estimated
-  credits and respect `max_credits_per_run` in the run request (default 50).
+  credits and respect the credit limit in the run request (default **20 per day**).
 - Respect GDPR/UK-GDPR for EU/UK contacts: business emails only, B2B legitimate-interest
   wording, include an opt-out line in every email. CAN-SPAM for US: real postal address + opt-out.
 - Dedupe by company domain and by email against `data/buyers.csv`.

@@ -31,8 +31,11 @@ For each contact write `drafts/<date>/<domain>__<firstname-lastname>.md` contain
 Then queue every email in the n8n data table **`buyer_outreach_outbox`** (find its id with
 `search_data_tables`; first check `get_data_table_rows` so you don't add a duplicate to_email+step):
 - `status` = `draft` (**never** `approved` — only Soliman approves; the n8n Sender sends only `approved`)
-- `send_after` = ISO datetime: step 1 = next weekday 09:00 in the buyer's time zone (UTC is
-  fine if unsure); step 2 = +4 days; step 3 = +10 days
+- `send_after` = ISO datetime with offset, between **10:00 and 11:39 in the buyer's own local
+  time** on a weekday (pick a random minute in that window so emails don't all go at once).
+  Use the buyer's country time zone (US: use the company's state; Canada: province; JP UTC+9,
+  KR UTC+9, UK UTC+0/+1, most EU UTC+1/+2 — mind daylight saving).
+  Step 1 = next weekday; step 2 = 4 weekdays later; step 3 = 10 weekdays later; same window.
 - `company, to_name, to_email, to_domain, subject, body_text`, `step` = `1`/`2`/`3`
 - `note` = tier + score + personalization source URL
 Only `email_status=valid` contacts go into the outbox; `risky` ones stay in the drafts folder.
