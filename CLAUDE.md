@@ -1,0 +1,49 @@
+# Apparel Buyer Marketing Agent
+
+This project finds **real, verified apparel buyers** (woven, denim, bottoms, kidswear,
+workwear/uniforms) in USA/Canada, EU/UK and Japan/Korea, and drafts personalized outreach.
+Nothing is ever sent automatically — the human approves every email.
+
+## Always read first
+- `buyer-profile.md` — who we are, what we sell, who we target, scoring rules.
+- `data/buyers.csv` — existing pipeline (dedupe against it).
+- `data/do-not-contact.csv` — never contact these domains/emails.
+
+## Pipeline (run by `/find-buyers`)
+1. **buyer-researcher** subagent → finds candidate companies (Apollo company search, Snov.io
+   database, web research), checks product/market fit and buying signals.
+   Output: `reports/companies-<date>.csv`.
+2. **contact-finder** subagent → finds 1–3 decision-makers per company, gets and verifies emails
+   (Apollo people search/match → Snov.io find + verify). Output: `reports/contacts-<date>.csv`.
+3. **outreach-writer** subagent → writes a personalized first email + 2 follow-ups per contact
+   into `drafts/<date>/<company-domain>.md` and queues them in the n8n table
+   `buyer_outreach_outbox` with `status=draft`.
+4. Append qualified rows to `data/buyers.csv` with `status=drafted`.
+5. Write a summary `reports/run-<date>.md` (counts, tier A list, credits used, issues).
+
+## n8n side (already exists — do not rebuild)
+- **Utter Sourcing – Buyer Outreach Sender**: every 30 min on weekdays, sends up to 5 rows from
+  `buyer_outreach_outbox` where `status=approved` and `send_after` has passed. Adds the
+  signature and BCCs the company mailbox. Marks rows `sent` or `failed`.
+- **Utter Sourcing – Buyer Reply Watcher**: watches the inbox and alerts Soliman on a buyer reply.
+  It also cancels that buyer's pending follow-ups.
+- Claude only ever writes `status=draft`. Soliman changes it to `approved` to send.
+
+## Hard rules
+- **Real data only.** Every company, person, email and signal must come from a tool result or
+  an opened web source. Never invent names, emails, titles or news. If a field is unknown, leave
+  it blank and say so.
+- Every buying signal needs a source URL and a date.
+- Only keep emails with verification status `valid` / `verified`. `accept_all`/`catch-all` → keep
+  but mark `risky`; `invalid`/`unknown` → drop.
+- **Never send** email, never start a sequence/campaign, never send LinkedIn messages. Drafts only.
+- Before any credit-consuming call (email reveal, enrichment, verification), state the estimated
+  credits and respect `max_credits_per_run` in the run request (default 50).
+- Respect GDPR/UK-GDPR for EU/UK contacts: business emails only, B2B legitimate-interest
+  wording, include an opt-out line in every email. CAN-SPAM for US: real postal address + opt-out.
+- Dedupe by company domain and by email against `data/buyers.csv`.
+
+## CSV schema — `data/buyers.csv`
+`date_added,company,domain,country,company_type,employees,product_fit,signal,signal_source,signal_date,contact_name,title,email,email_status,linkedin,score,tier,status,next_action_date,notes`
+
+`status` values: `new`, `drafted`, `sent`, `replied`, `meeting`, `sampling`, `won`, `lost`, `do_not_contact`.
