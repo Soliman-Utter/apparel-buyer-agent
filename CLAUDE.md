@@ -37,6 +37,9 @@ Nothing is ever sent automatically — the human approves every email.
 - Buyer replies go straight to soliman@uttersourcing.com (Reply-To). Claude never answers buyers.
 - Claude only ever writes `status=draft`. Soliman changes it to `approved` to send.
 
+## Send schedule
+Buyer emails go out Monday to Friday, 10:00–11:30 in the buyer's own local time (Soliman, 2026-12-09).
+
 ## Hard rules
 - Follow Soliman's saved Utter Sourcing skills (buyer finder, decision-maker finder, outreach
   writer, reply assistant). Where they are stricter than this file, they win. Exception agreed on
