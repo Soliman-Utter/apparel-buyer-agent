@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-50: #eefaf4;
+  --color-brand-100: #d6f1e3;
+  --color-brand-600: #18805a;
+  --color-brand-700: #146448;
+  --color-brand-800: #0f4d39;
+  --color-brand-900: #0b3b2c;
+}
+
+html { -webkit-tap-highlight-color: transparent; }
+body {
+  @apply bg-slate-100 font-sans text-slate-900 antialiased dark:bg-[#0d1512] dark:text-slate-100;
+}
+.dark { color-scheme: dark; }
