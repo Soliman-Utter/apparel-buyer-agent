@@ -42,11 +42,15 @@ export const CATEGORY_LABEL: Record<category, string> = {
   womens_kids_wovens: "Women's/Kids wovens",
 }
 
+// Same signature the live n8n Buyer Outreach Sender adds when it sends.
 export const SIGNATURE = [
+  'Best regards,',
   'Soliman Hossin',
-  'Managing Partner, Utter Sourcing',
-  'Dhaka, Bangladesh',
-  'soliman@uttersourcing.com',
+  'Managing Partner | Utter Sourcing',
+  'Contact: +8801973550077',
+  'House#768, Road#10, Avenue#6,',
+  'Mirpur DOHS, Dhaka, Bangladesh.',
+  'Website: www.uttersourcing.com',
 ].join('\n')
 
 export function initials(name: string) {

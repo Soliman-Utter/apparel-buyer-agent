@@ -49,6 +49,7 @@ button:disabled{opacity:.45;cursor:default}
 details{margin-top:8px}
 summary{cursor:pointer;color:var(--ink);font-weight:600;font-size:15px;min-height:32px}
 pre{white-space:pre-wrap;font:15px/1.55 inherit;font-family:inherit;background:var(--bg);padding:10px 12px;border-radius:8px;margin:6px 0 0;overflow-wrap:anywhere}
+.sig{color:var(--mute)}
 .note{font-size:13px;color:var(--mute);margin-top:6px;overflow-wrap:anywhere}
 .nowrap{white-space:nowrap}
 .dock{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--rule);padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:5}
@@ -151,6 +152,7 @@ function flags(note){
   if (/TEST/i.test(n)) out.push(["Test row", false]);
   return out.map(([t,w]) => '<span class="tag' + (w ? " w" : "") + '">' + esc(t) + "</span>").join("");
 }
+const SIGNATURE = "Best regards,\nSoliman Hossin\nManaging Partner | Utter Sourcing\nContact: +8801973550077\nHouse#768, Road#10, Avenue#6,\nMirpur DOHS, Dhaka, Bangladesh.\nWebsite: www.uttersourcing.com";
 function slip(d, pick){
   const on = sel.has(d.id);
   const noToken = !d.approve_batch;
@@ -161,7 +163,7 @@ function slip(d, pick){
     '<div class="meta"><span class="nowrap">' + stepName(d.step) + '</span> · <span class="nowrap">sends ' + esc(dhaka(d.send_after)) + "</span></div>" +
     '<div class="subj">' + esc(d.subject) + "</div>" +
     '<div class="tags">' + flags(d.note) + (noToken && pick ? '<span class="tag w">Can be approved after the next 11:07 approval email</span>' : "") + "</div>" +
-    "<details><summary>Read email</summary><pre>" + esc(d.body_text) + "</pre>" + (d.note ? '<div class="note">' + esc(d.note) + "</div>" : "") + "</details></div></article>";
+    "<details><summary>Read email</summary><pre>" + esc(d.body_text) + '<span class="sig">\n\n' + esc(SIGNATURE) + "</span></pre>" + '<div class="note">Signature added automatically when the email is sent.</div>' + (d.note ? '<div class="note">' + esc(d.note) + "</div>" : "") + "</details></div></article>";
 }
 function view(){ const h = location.hash.slice(1); return ["drafts","queued","hot"].includes(h) ? h : "drafts"; }
 function render(){
