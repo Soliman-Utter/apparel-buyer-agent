@@ -80,11 +80,13 @@ th{font-size:14px;color:var(--mute);font-weight:600}
     <div class="fig"><b id="nDraft">–</b><span>waiting for you</span></div>
     <div class="fig"><b id="nQueued">–</b><span>approved, not sent yet</span></div>
     <div class="fig hot"><b id="nHot">–</b><span>new hot buyers</span></div>
+    <div class="fig"><b id="nReplies">–</b><span>buyer replies</span></div>
   </div>
   <nav class="tabs" aria-label="Views">
     <a href="#drafts" data-v="drafts">To approve</a>
     <a href="#queued" data-v="queued">Queued</a>
     <a href="#hot" data-v="hot">Hot buyers</a>
+    <a href="#replies" data-v="replies">All replies</a>
   </nav>
   <div class="bar"><span id="fresh">Loading from n8n…</span><span class="grow"></span><button id="refresh" type="button">Refresh</button></div>
   <main id="view"><div class="empty">Loading…</div></main>
@@ -101,12 +103,13 @@ const N8N = "n8n";
 const PROJECT = "ayigwNrdVGnX4jlF";
 const OUTBOX = "waD5iDdAgl3YInSQ";
 const HOT = "63ZwwamqJiNcyWG2";
+const REPLIES = "pH8E8lFHum9QeZpW";
 const APPROVAL_WF = "2hAJeTsZa1OE5V59";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 const dhaka = d => { const t = new Date(d); return isNaN(t) ? "time not set" : t.toLocaleString("en-GB",{timeZone:"Asia/Dhaka",weekday:"short",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}) + " Dhaka"; };
 const stepName = s => ({"1":"Email 1","2":"Follow-up 1","3":"Follow-up 2"})[String(s)] || ("Step " + esc(s));
-let mcp = null, drafts = [], queued = [], hot = [], sel = new Set(), busy = false, errs = {};
+let mcp = null, drafts = [], queued = [], hot = [], replies = [], sel = new Set(), busy = false, errs = {};
 
 function rowsOf(res){
   let p = res && res.payload;
@@ -136,12 +139,13 @@ async function load(){
   const jobs = [
     read(OUTBOX, [{columnName:"status",condition:"eq",value:"draft"}], "send_after:asc").then(r => drafts = r).catch(e => errs.drafts = e),
     read(OUTBOX, [{columnName:"status",condition:"eq",value:"approved"}], "send_after:asc").then(r => queued = r).catch(e => errs.queued = e),
-    read(HOT, null, "createdAt:desc", 50).then(r => hot = r).catch(e => errs.hot = e)
+    read(HOT, null, "createdAt:desc", 50).then(r => hot = r).catch(e => errs.hot = e),
+    read(REPLIES, null, "createdAt:desc", 100).then(r => replies = r).catch(e => errs.replies = e)
   ];
   await Promise.all(jobs);
   const ids = new Set(drafts.map(d => d.id));
   sel = new Set([...sel].filter(i => ids.has(i)));
-  $("fresh").textContent = Object.keys(errs).length === 3 ? errText(errs.drafts) : "Updated " + new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+  $("fresh").textContent = Object.keys(errs).length === 4 ? errText(errs.drafts) : "Updated " + new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
   render();
 }
 function flags(note){
@@ -165,11 +169,12 @@ function slip(d, pick){
     '<div class="tags">' + flags(d.note) + (noToken && pick ? '<span class="tag w">Can be approved after the next 11:07 approval email</span>' : "") + "</div>" +
     "<details><summary>Read email</summary><pre>" + esc(d.body_text) + '<span class="sig">\n\n' + esc(SIGNATURE) + "</span></pre>" + '<div class="note">Signature added automatically when the email is sent.</div>' + (d.note ? '<div class="note">' + esc(d.note) + "</div>" : "") + "</details></div></article>";
 }
-function view(){ const h = location.hash.slice(1); return ["drafts","queued","hot"].includes(h) ? h : "drafts"; }
+function view(){ const h = location.hash.slice(1); return ["drafts","queued","hot","replies"].includes(h) ? h : "drafts"; }
 function render(){
   $("nDraft").textContent = errs.drafts ? "?" : drafts.length;
   $("nQueued").textContent = errs.queued ? "?" : queued.length;
   $("nHot").textContent = errs.hot ? "?" : hot.filter(h => (h.status || "new") === "new").length;
+  $("nReplies").textContent = errs.replies ? "?" : replies.length;
   const v = view();
   document.querySelectorAll(".tabs a").forEach(a => a.setAttribute("aria-current", a.dataset.v === v ? "page" : "false"));
   const el = $("view");
@@ -181,6 +186,11 @@ function render(){
   } else if (v === "queued") {
     el.innerHTML = queued.length ? queued.map(d => slip(d, false)).join("") :
       '<div class="empty">No approved emails waiting to send.</div>';
+  } else if (v === "replies") {
+    el.innerHTML = replies.length ? '<div class="scroll"><table class="stack"><thead><tr><th>Received</th><th>From</th><th>Type</th><th>Summary</th></tr></thead><tbody>' +
+      replies.map(r => '<tr><td data-l="Received" class="nowrap">' + esc(dhaka(r.received_at || r.createdAt)) + '</td><td data-l="From"><b>' + esc(r.company || r.from_domain || "") + "</b><br>" + esc(r.from_name ? r.from_name + " · " : "") + esc(r.from_email) + (r.subject ? '<br><span class="meta">' + esc(r.subject) + "</span>" : "") + '</td><td data-l="Type" class="cat">' + (r.is_hot ? "🔥 " : "") + esc(String(r.category || "").replace(/_/g," ").toLowerCase()) + '</td><td data-l="Summary">' + esc(r.summary) +
+        (r.reply_excerpt ? "<details><summary>Read reply</summary><pre>" + esc(r.reply_excerpt) + "</pre></details>" : "") + "</td></tr>").join("") + "</tbody></table></div>" :
+      '<div class="empty">No buyer replies yet. Every reply (hot or not) appears here and in soliman@uttersourcing.com.</div>';
   } else {
     el.innerHTML = hot.length ? '<div class="scroll"><table class="stack"><thead><tr><th>Received</th><th>Company</th><th>Type</th><th>What they want</th><th>Next step</th></tr></thead><tbody>' +
       hot.map(h => "<tr><td data-l=\"Received\" class=\"nowrap\">" + esc(dhaka(h.received_at || h.createdAt)) + '</td><td data-l="Company"><b>' + esc(h.company) + "</b><br>" + esc(h.from_email) + '</td><td data-l="Type" class="cat">' + esc(String(h.category || "").replace(/_/g," ").toLowerCase()) + '</td><td data-l="What they want">' + esc(h.summary) +
