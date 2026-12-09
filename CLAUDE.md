@@ -30,6 +30,11 @@ Nothing is ever sent automatically — the human approves every email.
 - Reply Watcher also runs Claude on every reply. Hot buyers (AGREED_TO_WORK,
   ASKED_PRODUCT_DETAILS, SHARED_THEIR_PRODUCT_DETAILS) are saved to the n8n table `hot_buyers`
   and trigger a 🔥 HOT BUYER email to Soliman.
+- **Utter Sourcing – Buyer Email Approval**: every day 11:07 Dhaka it emails Soliman one link
+  to a mobile page listing drafts due in the next 2 days. He ticks them and taps Approve or Reject
+  (status → `approved` / `rejected`). If a planned time has already passed, it moves to the
+  same time on the next weekday.
+- Buyer replies go straight to soliman@uttersourcing.com (Reply-To). Claude never answers buyers.
 - Claude only ever writes `status=draft`. Soliman changes it to `approved` to send.
 
 ## Hard rules
