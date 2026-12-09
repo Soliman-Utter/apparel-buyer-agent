@@ -66,6 +66,8 @@ Then queue every email in the n8n data table **`buyer_outreach_outbox`** (find i
   Step 1 = next weekday; step 2 = at least 7 calendar days after step 1; step 3 = at least 7 calendar days
   after step 2; same window. If the time zone is not verified, mark TIME ZONE UNVERIFIED in `note` and use the company HQ country.
 - `company, to_name, to_email, to_domain, subject, body_text`, `step` = `1`/`2`/`3`
+- `approve_batch` = one random 32-character token (letters and digits) shared by all rows you
+  add in this run; it lets Soliman approve them in the Claude "Buyer Email Approvals" page
 - `note` = tier + score + evidence source URLs + ChatGPT review log (or NOT REVIEWED) + TRANSPARENCY WORDING PENDING
 Only `email_status=valid` contacts go into the outbox; catch-all ones stay in the drafts folder for Soliman.
 If the run request says `gmail_drafts=yes`, also create a Gmail draft for email 1.

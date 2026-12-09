@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buyer Email Approvals</title>
+<meta name="claude:search" content="An approval desk for outgoing buyer emails: a list of drafted sales emails, each with company, contact, subject, send time and full text, with tick boxes and Approve or Reject buttons. A second view lists emails already approved and waiting to send, and a third lists buyer replies marked as hot leads. Works like an outbox review queue or a moderation inbox.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a calm review desk Soliman uses daily on phone and laptop
+   IDEA a printed dispatch ledger: each email a ruled slip waiting for a stamp
+   PICTURE the queue itself, slips with tick boxes, and a sticky stamp bar
+   COLOUR stone ground, black ink, brick for what needs attention, deep green for approve
+   TYPE Schibsted Grotesk 700 titles, 400 text
+   LAYOUT title + three figures across the top, tabs, then the slip list; one column on phone */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fbfaf8,#221f1c);--ink:light-dark(#141210,#eeebe6);--mute:light-dark(#5f5a54,#a8a29a);--rule:light-dark(#cfcac2,#3a3631);--brick:light-dark(#c8371e,#ff7a5c);--ok:light-dark(#0f6b3a,#4cc584);--okbg:light-dark(#0f6b3a,#1f8a51);--warn:light-dark(#8a5a00,#f0b24a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1000px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px) 120px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 20px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-bottom:20px}
+.fig{background:var(--panel);padding:12px 14px}
+.fig b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.fig span{color:var(--mute);font-size:14px}
+.fig.hot b{color:var(--brick)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs a{padding:9px 14px;border-radius:999px;text-decoration:none;color:var(--ink);border:1px solid var(--rule);font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;color:var(--mute);font-size:14px}
+.bar .grow{flex:1}
+button{font:inherit;font-weight:600;border-radius:8px;min-height:44px;padding:0 16px;cursor:pointer;border:1px solid var(--rule);background:var(--panel);color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.slip{background:var(--panel);border:1px solid var(--rule);border-radius:10px;margin-bottom:10px;display:grid;grid-template-columns:44px minmax(0,1fr);overflow:hidden}
+.slip.sel{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.tick{display:flex;justify-content:center;padding-top:16px}
+.tick input{width:24px;height:24px;accent-color:var(--ok)}
+.body{padding:12px 14px 12px 0}
+.who{font-weight:700;font-size:17px}
+.meta{color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.subj{margin-top:6px;font-weight:600}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:13px;padding:2px 8px;border-radius:6px;border:1px solid var(--rule);white-space:nowrap}
+.tag.w{color:var(--warn);border-color:currentColor}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--ink);font-weight:600;font-size:15px;min-height:32px}
+pre{white-space:pre-wrap;font:15px/1.55 inherit;font-family:inherit;background:var(--bg);padding:10px 12px;border-radius:8px;margin:6px 0 0;overflow-wrap:anywhere}
+.note{font-size:13px;color:var(--mute);margin-top:6px;overflow-wrap:anywhere}
+.nowrap{white-space:nowrap}
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--rule);padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:5}
+.dock .count{font-weight:700;margin-right:auto;max-width:1000px}
+.approve{background:var(--okbg);border-color:var(--okbg);color:#fff}
+.reject{color:var(--brick)}
+.empty,.msg{background:var(--panel);border:1px dashed var(--rule);border-radius:10px;padding:18px;color:var(--mute)}
+.msg.err{border-style:solid;border-color:var(--brick);color:var(--ink)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;max-width:min(92vw,560px);z-index:6;font-weight:600}
+.dlg{position:fixed;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:center;z-index:7;padding:16px}
+.dlg div{background:var(--panel);border-radius:12px;padding:20px;max-width:420px}
+.dlg p{margin:0 0 16px}
+.row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--panel);border:1px solid var(--rule);border-radius:10px;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+.cat{color:var(--brick);font-weight:700;white-space:nowrap}
+@media(max-width:600px){.body{padding-right:10px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:3px 12px}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.slip{transition:border-color .15s,box-shadow .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Buyer email approvals</h1>
+  <p class="sub" id="sub">Nothing is sent until you approve. Approved emails go out Monday to Friday, 10:00 to 11:30 in each buyer's local time.</p>
+  <div class="figs">
+    <div class="fig"><b id="nDraft">–</b><span>waiting for you</span></div>
+    <div class="fig"><b id="nQueued">–</b><span>approved, not sent yet</span></div>
+    <div class="fig hot"><b id="nHot">–</b><span>new hot buyers</span></div>
+  </div>
+  <nav class="tabs" aria-label="Views">
+    <a href="#drafts" data-v="drafts">To approve</a>
+    <a href="#queued" data-v="queued">Queued</a>
+    <a href="#hot" data-v="hot">Hot buyers</a>
+  </nav>
+  <div class="bar"><span id="fresh">Loading from n8n…</span><span class="grow"></span><button id="refresh" type="button">Refresh</button></div>
+  <main id="view"><div class="empty">Loading…</div></main>
+</div>
+<div class="dock" id="dock" hidden>
+  <span class="count" id="selCount">0 selected</span>
+  <button type="button" id="selAll">Select all</button>
+  <button type="button" class="reject" id="doReject">Reject</button>
+  <button type="button" class="approve" id="doApprove">Approve</button>
+</div>
+<script>
+{
+const N8N = "n8n";
+const PROJECT = "ayigwNrdVGnX4jlF";
+const OUTBOX = "waD5iDdAgl3YInSQ";
+const HOT = "63ZwwamqJiNcyWG2";
+const APPROVAL_WF = "2hAJeTsZa1OE5V59";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const dhaka = d => { const t = new Date(d); return isNaN(t) ? "time not set" : t.toLocaleString("en-GB",{timeZone:"Asia/Dhaka",weekday:"short",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}) + " Dhaka"; };
+const stepName = s => ({"1":"Email 1","2":"Follow-up 1","3":"Follow-up 2"})[String(s)] || ("Step " + esc(s));
+let mcp = null, drafts = [], queued = [], hot = [], sel = new Set(), busy = false, errs = {};
+
+function rowsOf(res){
+  let p = res && res.payload;
+  if (typeof p === "string") { try { p = JSON.parse(p); } catch(e) { p = null; } }
+  return (p && Array.isArray(p.rows)) ? p.rows : [];
+}
+function errText(e){
+  const c = e && e.code;
+  if (c === "server_not_connected" || c === "selection_required") return "The n8n connector isn't connected for you. Add it in claude.ai Settings → Connectors, then reload.";
+  if (c === "needs_reauth") return "Your n8n connector needs to be reconnected in claude.ai Settings → Connectors.";
+  if (c === "not_in_manifest" || c === "approval_required") return "This page needs your permission to use n8n. Tap Refresh and choose Allow.";
+  if (c === "blocked_by_policy") return "This n8n tool isn't available to this page.";
+  if (c === "server_unavailable") return "n8n didn't answer just now. Try Refresh in a moment.";
+  if (c === "tool_error") return "n8n reported an error: " + (e.message || "unknown");
+  return "Couldn't reach n8n (" + (c || "error") + "). Try Refresh.";
+}
+async function read(table, filters, sortBy, limit){
+  const input = { dataTableId: table, projectId: PROJECT, limit: limit || 100 };
+  if (filters) input.filter = { type: "and", filters };
+  if (sortBy) input.sortBy = sortBy;
+  return rowsOf(await mcp.callTool(N8N, "get_data_table_rows", input, { cache: { refresh: true } }));
+}
+async function load(){
+  if (!mcp) return;
+  $("fresh").textContent = "Loading from n8n…";
+  errs = {};
+  const jobs = [
+    read(OUTBOX, [{columnName:"status",condition:"eq",value:"draft"}], "send_after:asc").then(r => drafts = r).catch(e => errs.drafts = e),
+    read(OUTBOX, [{columnName:"status",condition:"eq",value:"approved"}], "send_after:asc").then(r => queued = r).catch(e => errs.queued = e),
+    read(HOT, null, "createdAt:desc", 50).then(r => hot = r).catch(e => errs.hot = e)
+  ];
+  await Promise.all(jobs);
+  const ids = new Set(drafts.map(d => d.id));
+  sel = new Set([...sel].filter(i => ids.has(i)));
+  $("fresh").textContent = Object.keys(errs).length === 3 ? errText(errs.drafts) : "Updated " + new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+  render();
+}
+function flags(note){
+  const n = String(note || ""), out = [];
+  if (/NOT REVIEWED/i.test(n)) out.push(["Not reviewed by ChatGPT", true]);
+  if (/TRANSPARENCY WORDING PENDING/i.test(n)) out.push(["Opt-out wording pending", true]);
+  if (/TIME ZONE UNVERIFIED/i.test(n)) out.push(["Time zone unverified", true]);
+  if (/TEST/i.test(n)) out.push(["Test row", false]);
+  return out.map(([t,w]) => '<span class="tag' + (w ? " w" : "") + '">' + esc(t) + "</span>").join("");
+}
+function slip(d, pick){
+  const on = sel.has(d.id);
+  const noToken = !d.approve_batch;
+  return '<article class="slip' + (on ? " sel" : "") + '">' +
+    '<label class="tick">' + (pick ? '<input type="checkbox" data-id="' + esc(d.id) + '"' + (on ? " checked" : "") + (noToken ? " disabled" : "") + ' aria-label="Select email to ' + esc(d.company) + '">' : "") + "</label>" +
+    '<div class="body"><div class="who">' + esc(d.company) + "</div>" +
+    '<div class="meta">' + esc(d.to_name) + " · " + esc(d.to_email) + "</div>" +
+    '<div class="meta"><span class="nowrap">' + stepName(d.step) + '</span> · <span class="nowrap">sends ' + esc(dhaka(d.send_after)) + "</span></div>" +
+    '<div class="subj">' + esc(d.subject) + "</div>" +
+    '<div class="tags">' + flags(d.note) + (noToken && pick ? '<span class="tag w">Can be approved after the next 11:07 approval email</span>' : "") + "</div>" +
+    "<details><summary>Read email</summary><pre>" + esc(d.body_text) + "</pre>" + (d.note ? '<div class="note">' + esc(d.note) + "</div>" : "") + "</details></div></article>";
+}
+function view(){ const h = location.hash.slice(1); return ["drafts","queued","hot"].includes(h) ? h : "drafts"; }
+function render(){
+  $("nDraft").textContent = errs.drafts ? "?" : drafts.length;
+  $("nQueued").textContent = errs.queued ? "?" : queued.length;
+  $("nHot").textContent = errs.hot ? "?" : hot.filter(h => (h.status || "new") === "new").length;
+  const v = view();
+  document.querySelectorAll(".tabs a").forEach(a => a.setAttribute("aria-current", a.dataset.v === v ? "page" : "false"));
+  const el = $("view");
+  $("dock").hidden = v !== "drafts" || !drafts.length || !!errs.drafts;
+  if (errs[v]) { el.innerHTML = '<div class="msg err">' + esc(errText(errs[v])) + "</div>"; return; }
+  if (v === "drafts") {
+    el.innerHTML = drafts.length ? drafts.map(d => slip(d, true)).join("") :
+      '<div class="empty">No emails waiting for approval. On weekdays the daily run at 9:43 Dhaka adds new drafts here.</div>';
+  } else if (v === "queued") {
+    el.innerHTML = queued.length ? queued.map(d => slip(d, false)).join("") :
+      '<div class="empty">No approved emails waiting to send.</div>';
+  } else {
+    el.innerHTML = hot.length ? '<div class="scroll"><table class="stack"><thead><tr><th>Received</th><th>Company</th><th>Type</th><th>What they want</th><th>Next step</th></tr></thead><tbody>' +
+      hot.map(h => "<tr><td data-l=\"Received\" class=\"nowrap\">" + esc(dhaka(h.received_at || h.createdAt)) + '</td><td data-l="Company"><b>' + esc(h.company) + "</b><br>" + esc(h.from_email) + '</td><td data-l="Type" class="cat">' + esc(String(h.category || "").replace(/_/g," ").toLowerCase()) + '</td><td data-l="What they want">' + esc(h.summary) +
+        (h.products_mentioned ? "<br><span class=\"meta\">Products: " + esc(h.products_mentioned) + "</span>" : "") + (h.quantity ? "<br><span class=\"meta\">Qty: " + esc(h.quantity) + "</span>" : "") + (h.target_price ? "<br><span class=\"meta\">Target price: " + esc(h.target_price) + "</span>" : "") +
+        '</td><td data-l="Next step">' + esc(h.suggested_next_step) + "</td></tr>").join("") + "</tbody></table></div>" :
+      '<div class="empty">No hot buyers yet. When a buyer agrees to work with you, asks for product details or sends their own, they appear here and in your inbox.</div>';
+  }
+  updateDock();
+}
+function updateDock(){
+  const n = sel.size;
+  $("selCount").textContent = n + " selected";
+  $("doApprove").disabled = !n || busy;
+  $("doReject").disabled = !n || busy;
+  const ready = drafts.filter(d => d.approve_batch);
+  $("selAll").textContent = ready.length && ready.every(d => sel.has(d.id)) ? "Clear" : "Select all";
+}
+function toast(t){ const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 5000); }
+function confirmBox(text){
+  return new Promise(res => {
+    const w = document.createElement("div"); w.className = "dlg";
+    w.innerHTML = '<div role="dialog" aria-modal="true"><p></p><div class="row"><button type="button" data-a="0">Cancel</button><button type="button" class="approve" data-a="1">Yes</button></div></div>';
+    w.querySelector("p").textContent = text;
+    w.addEventListener("click", e => { const a = e.target.dataset && e.target.dataset.a; if (a !== undefined) { w.remove(); res(a === "1"); } });
+    document.body.appendChild(w); w.querySelector('[data-a="1"]').focus();
+  });
+}
+async function decide(action){
+  const picked = drafts.filter(d => sel.has(d.id) && d.approve_batch);
+  if (!picked.length || busy) return;
+  const word = action === "approve" ? "Approve" : "Reject";
+  if (!(await confirmBox(word + " " + picked.length + " email(s)?" + (action === "reject" ? " Rejected emails are never sent." : " They will be sent at the planned times.")))) return;
+  busy = true; updateDock();
+  const groups = {};
+  picked.forEach(d => (groups[d.approve_batch] = groups[d.approve_batch] || []).push(d.id));
+  let ok = 0, failed = null;
+  for (const [b, ids] of Object.entries(groups)) {
+    try {
+      const r = await mcp.callTool(N8N, "execute_workflow", { workflowId: APPROVAL_WF, executionMode: "production", triggerNodeName: "Approve or reject", inputs: { webhookData: { method: "POST", body: { b, ids, action } } } });
+      const ex = r && r.payload && (r.payload.executionId || (typeof r.payload === "object" && r.payload.id));
+      if (ex) {
+        for (let i = 0; i < 8; i++) {
+          await new Promise(s => setTimeout(s, 1200));
+          const st = await mcp.callTool(N8N, "get_workflow_execution", { workflowId: APPROVAL_WF, executionId: String(ex) }).catch(() => null);
+          const status = st && st.payload && st.payload.execution && st.payload.execution.status;
+          if (status === "success") break;
+          if (status === "error" || status === "crashed") { failed = "n8n could not save the decision."; break; }
+        }
+      }
+      ok += ids.length;
+    } catch (e) { failed = errText(e); }
+  }
+  busy = false; sel.clear();
+  await load();
+  toast(failed ? failed + " Check the list: it now shows the saved state." : (action === "approve" ? "✓ " + ok + " approved. They go out Monday to Friday, 10:00–11:30 buyer time." : ok + " rejected. They won't be sent."));
+}
+$("view").addEventListener("change", e => {
+  const id = e.target.dataset && e.target.dataset.id; if (!id) return;
+  const d = drafts.find(x => String(x.id) === id); if (!d) return;
+  e.target.checked ? sel.add(d.id) : sel.delete(d.id);
+  e.target.closest(".slip").classList.toggle("sel", e.target.checked);
+  updateDock();
+});
+$("selAll").addEventListener("click", () => {
+  const ready = drafts.filter(d => d.approve_batch);
+  if (ready.every(d => sel.has(d.id))) sel.clear(); else ready.forEach(d => sel.add(d.id));
+  render();
+});
+$("doApprove").addEventListener("click", () => decide("approve"));
+$("doReject").addEventListener("click", () => decide("reject"));
+$("refresh").addEventListener("click", () => load());
+window.addEventListener("hashchange", render);
+render();
+Promise.resolve(window.claude && window.claude.use ? window.claude.use("mcp") : null).then(m => {
+  mcp = m;
+  if (!mcp) { $("fresh").textContent = ""; $("view").innerHTML = '<div class="msg err">Open this page in Claude (claude.ai or the Claude app) to load your drafts from n8n.</div>'; return; }
+  load();
+}).catch(() => { $("view").innerHTML = '<div class="msg err">Open this page in Claude to load your drafts from n8n.</div>'; });
+}
+</script>
+</body>
+</html>

@@ -29,5 +29,5 @@ capacity, MOQ, lead time or prices until Soliman adds current documents there.
   `hot_buyers` table and you get a "🔥 HOT BUYER" email straight away.
 - **Claude Code scheduled task** (weekdays): runs `/daily-run`. It finds new buyers, adds drafts to
   `buyer_outreach_outbox` as `draft`, writes the hot-buyer report and pushes everything here.
-- **You**: every day at 11:07 (Dhaka) you get an "Approve N buyer email(s)" email. Tap *Review & approve* on your phone or computer, tick the emails, then tap Approve. The Sender emails them between 10:00 and 11:30, Monday to Friday, in the buyer's
+- **You**: open the Claude page **Buyer Email Approvals** (https://claude.ai/artifact/SdCBudPEbZme53UH3ePUJH), tick emails, tap Approve. Also every day at 11:07 (Dhaka) you get an "Approve N buyer email(s)" email. Tap *Review & approve* on your phone or computer, tick the emails, then tap Approve. The Sender emails them between 10:00 and 11:30, Monday to Friday, in the buyer's
   own time zone (if you approve after the window, it goes out at the next Sender run).
