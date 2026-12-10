@@ -32,10 +32,13 @@ Nothing is ever sent automatically — the human approves every email.
   and trigger a 🔥 HOT BUYER email to Soliman.
 - Every buyer reply (hot or not) is also saved to the n8n table `buyer_replies`, shown in the
   "All replies" tab of the Claude page Buyer Email Approvals.
-- Out-of-office auto-replies do NOT cancel follow-ups. The Reply Watcher reads the return date and
-  moves that company's pending emails to 2 working days after it (gaps kept at 7+ days); if none
-  are pending it adds a re-send draft for approval, and emails Soliman an AUTO-REPLY note.
-  LEFT_COMPANY and real replies still cancel follow-ups.
+- Auto-replies get a reply DRAFT written by Claude in n8n (Soliman approves it like any other):
+  - OUT_OF_OFFICE: reply 2 working days after the return date (5 working days if no date);
+    later follow-ups move to at least a week after the reply.
+  - LEFT_COMPANY / AUTO_REDIRECT: old follow-ups cancelled; if a new contact at the same company
+    domain is named, a draft to them for the next working day.
+  - AUTO_ACKNOWLEDGEMENT: nothing changes.
+  Soliman gets an AUTO-REPLY email saying what was done. Real replies still cancel follow-ups.
 - **Utter Sourcing – Buyer Email Approval**: every day 11:07 Dhaka it emails Soliman one link
   to a mobile page listing drafts due in the next 2 days. He ticks them and taps Approve or Reject
   (status → `approved` / `rejected`). If a planned time has already passed, it moves to the
