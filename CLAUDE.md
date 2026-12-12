@@ -97,3 +97,9 @@ Buyer emails go out Monday to Friday, 10:00–11:30 in the buyer's own local tim
 - Duplicate check: Soliman is uploading his Excel contact sheet to Google Drive. At the start of every run, search Drive for it (spreadsheet with contacts/buyers, e.g. xlsx). Once found, read it and skip any company domain or email already in it, in addition to the outbox and the Buyer Lead Database. Report in the summary whether the Excel was found and used.
 - Buyer replies: read the buyer_replies and hot_buyers tables first thing every run. Any new reply (especially prices, samples, tech pack, agreement) goes at the very top of the run summary.
 - Sender schedule change (only hours when a buyer is in their 10:00-11:30 weekday window) is decision 11 on the dashboard; apply it only after Soliman approves it.
+
+## Holiday season rules (Soliman, 2026-12-12)
+- Greetings go ONLY to buyers with an active conversation (they replied / real inquiry). Neutral wording ("Season's greetings", "best wishes for the New Year"), 2-3 lines, no pitch, no prices. Never to cold prospects.
+- Cold prospects: any follow-up sent 1-20 January opens with one line after the greeting: "I hope the new year has started well for you." Apply this to new January drafts too.
+- Greetings for 2026 are outbox rows with step "greeting" (Thu 17 Dec). Oh Polly (Jamie Roy) is LinkedIn only: Soliman sends that one himself.
+- Pending manual decisions to apply once approved: January move (dates), New Year line in January follow-ups, Sender hours.
