@@ -16,6 +16,17 @@ You find the one right person per company to contact about woven sourcing from B
    `apollo_mixed_people_api_search` using the title list (sourcing, production, buyer,
    procurement, product development, merchandising; founder/CEO only if < 100 employees).
    Fall back to Snov.io `app_domain_search`.
+   - The people search is FREE. Always add `contact_email_status_v2: ["verified"]` first, so you
+     only spend credits revealing people Apollo already holds a verified email for. Only if that
+     returns nobody suitable, search again without it, and enrich at most 2 of those people.
+   - Japan / South Korea: Apollo coverage is thin at local brands, but some exist (test on
+     2026-12-12: about 100 Japan and 180 Korea apparel buyers/merchandisers with verified emails).
+     Set BOTH `person_locations` and `organization_locations` to the country so you get people at
+     local brands, not retail staff of foreign luxury labels. Skip garment vendors/factories
+     (Hansae, Youngone, Hojeon, Yakjin, Sejung, Shinsung Tongsang etc.).
+     If no verified email is found, do not spend more: record the company in the report under
+     "free routes" with its official supplier/vendor enquiry page or contact form URL (from the
+     company website, opened via web search) so Soliman can approach it himself.
 2. Pick ONE primary contact per company (and at most one backup, not emailed). Never complete a
    masked name by guessing; skip masked or unverified people. Skip anyone already in the n8n
    `buyer_outreach_outbox` or `data/buyers.csv`, or anyone who already got 4 emails.
