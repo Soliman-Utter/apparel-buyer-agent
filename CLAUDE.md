@@ -46,6 +46,20 @@ Nothing is ever sent automatically — the human approves every email.
 - Buyer replies go straight to soliman@uttersourcing.com (Reply-To). Claude never answers buyers.
 - Claude only ever writes `status=draft`. Soliman changes it to `approved` to send.
 
+## Changes need Soliman's approval on the dashboard first (Soliman, 2026-12-12)
+- Any change other than adding new `draft` emails (changing or rejecting existing outbox rows,
+  editing n8n workflows, agent rules or schedules) is first added as a row in the n8n table
+  `dashboard_decisions` (id XHYWfO5qdxhQ22ot) with `status=waiting`. Soliman sees it in the
+  "Decisions" tab of Buyer Email Approvals and taps Approve or Send back (with a note).
+- Kinds: `set_status` (target_ids, new_status rejected|draft) and `set_body` (one target id,
+  new_body) are applied automatically by the n8n workflow "Utter Sourcing – Apply dashboard
+  decision" when approved. `manual` means Claude makes the change itself after approval.
+- At the start of every run, check `dashboard_decisions` for `status=approved` (manual items to
+  do now; mark them done in the run report) and `sent_back` (read the note, fix, add a new item).
+- Tell Soliman in the run summary how many decisions are waiting.
+- Daily hunting priority: Europe and North America first; Japan/Korea only with verified emails.
+- If a buyer replies or asks for prices, samples or a tech pack, put it first in the run summary.
+
 ## Send schedule
 Buyer emails go out Monday to Friday, 10:00–11:30 in the buyer's own local time (Soliman, 2026-12-09).
 
