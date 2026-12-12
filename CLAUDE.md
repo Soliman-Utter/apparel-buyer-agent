@@ -22,8 +22,10 @@ Nothing is ever sent automatically — the human approves every email.
 5. Write a summary `reports/run-<date>.md` (counts, tier A list, credits used, issues).
 
 ## n8n side (already exists — do not rebuild)
-- **Utter Sourcing – Buyer Outreach Sender**: every 30 min on weekdays, sends up to 5 rows from
-  `buyer_outreach_outbox` where `status=approved` and `send_after` has passed. Adds the
+- **Utter Sourcing – Buyer Outreach Sender**: every 30 min (all days), sends up to 5 rows from
+  `buyer_outreach_outbox` where `status=approved` and `send_after` passed within the last 60 min.
+  Approved rows older than that are never sent late: they move to the same buyer-local time on
+  the next weekday (changed 12 Dec 2026, approved by Soliman on the dashboard). Adds the
   signature and BCCs the company mailbox. Marks rows `sent` or `failed`.
 - **Utter Sourcing – Buyer Reply Watcher**: watches the inbox and alerts Soliman on a buyer reply.
   It also cancels that buyer's pending follow-ups.
