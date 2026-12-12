@@ -91,3 +91,9 @@ Buyer emails go out Monday to Friday, 10:00–11:30 in the buyer's own local tim
 `date_added,company,domain,country,company_type,employees,product_fit,signal,signal_source,signal_date,contact_name,title,email,email_status,linkedin,score,tier,status,next_action_date,notes`
 
 `status` values: `new`, `drafted`, `sent`, `replied`, `meeting`, `sampling`, `won`, `lost`, `do_not_contact`.
+
+## Soliman's instructions, 2026-12-12 (later)
+- ChatGPT reviewer: n8n AI-credit gateway refuses calls since 12 Dec (likely credits used up). Try the reviewer once per run; if it fails, do NOT retry repeatedly and do NOT set up or suggest buying an OpenAI key. Put drafts in the outbox marked "NOT REVIEWED (ChatGPT reviewer unavailable)" at the start of the note. Soliman reviews them himself.
+- Duplicate check: Soliman is uploading his Excel contact sheet to Google Drive. At the start of every run, search Drive for it (spreadsheet with contacts/buyers, e.g. xlsx). Once found, read it and skip any company domain or email already in it, in addition to the outbox and the Buyer Lead Database. Report in the summary whether the Excel was found and used.
+- Buyer replies: read the buyer_replies and hot_buyers tables first thing every run. Any new reply (especially prices, samples, tech pack, agreement) goes at the very top of the run summary.
+- Sender schedule change (only hours when a buyer is in their 10:00-11:30 weekday window) is decision 11 on the dashboard; apply it only after Soliman approves it.
