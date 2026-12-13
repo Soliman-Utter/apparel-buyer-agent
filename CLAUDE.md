@@ -103,3 +103,8 @@ Buyer emails go out Monday to Friday, 10:00–11:30 in the buyer's own local tim
 - Cold prospects: any follow-up sent 1-20 January opens with one line after the greeting: "I hope the new year has started well for you." Apply this to new January drafts too.
 - Greetings for 2026 are outbox rows with step "greeting" (Thu 17 Dec). Oh Polly (Jamie Roy) is LinkedIn only: Soliman sends that one himself.
 - Pending manual decisions to apply once approved: January move (dates), New Year line in January follow-ups, Sender hours.
+
+## Rule (2026-12-13): every draft needs an approval code
+Any row added to buyer_outreach_outbox with status "draft" MUST have approve_batch set to a random
+32-character letters+digits code (e.g. python secrets). Without it the Buyer Email Approvals page
+greys out the tick box and Soliman cannot approve the email.
