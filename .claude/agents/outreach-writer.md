@@ -65,6 +65,16 @@ Then queue every email in the n8n data table **`buyer_outreach_outbox`** (find i
   KR UTC+9, UK UTC+0/+1, most EU UTC+1/+2 — mind daylight saving).
   Step 1 = next weekday; step 2 = at least 7 calendar days after step 1; step 3 = at least 7 calendar days
   after step 2; same window. If the time zone is not verified, mark TIME ZONE UNVERIFIED in `note` and use the company HQ country.
+  Buyer holidays (Soliman, 2026-12-15): no step 1, 2 or 3 email on a public holiday in the buyer's
+  own country (and state or province when known, for example Bavaria), and not on the 1st working day
+  after it either: the email goes on the 2nd working day after the holiday ends. No step 1, 2 or 3
+  email from 21 Dec to 2 Jan. Greetings (step "greeting") are never blocked. Work out every
+  send_after with the script, never by hand:
+  `python3 scripts/send_slot.py next --country DE --region BY --tz Europe/Berlin --earliest 2027-01-05 --step 2`
+  (`--earliest` = the earliest buyer local date the step rules allow; use its `send_after`). Put
+  `country/region` (for example `DE/BY`) and the time zone in `note`. If it prints a warning, add
+  HOLIDAY LIST MISSING to `note`. Before you add rows, run `python3 scripts/send_slot.py check`
+  on them (JSON list with id, company, send_after, tz, country, region, step) and fix any BLOCKED row.
 - `company, to_name, to_email, to_domain, subject, body_text`, `step` = `1`/`2`/`3`
 - `approve_batch` = one random 32-character token (letters and digits) shared by all rows you
   add in this run; it lets Soliman approve them in the Claude "Buyer Email Approvals" page

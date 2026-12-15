@@ -64,6 +64,11 @@ Nothing is ever sent automatically — the human approves every email.
 
 ## Send schedule
 Buyer emails go out Monday to Friday, 10:00–11:30 in the buyer's own local time (Soliman, 2026-12-09).
+Buyer holidays (Soliman, 2026-12-15): no first email or follow up on a public holiday in the buyer's
+own country or state; resume on the 2nd working day after the holiday ends. Greetings still go.
+Bangladesh holidays do not block overseas buyers (Soliman works and approves on them); Bangladesh
+fabric emails follow the Bangladesh holidays. No step 1 to 3 email from 21 Dec to 2 Jan.
+Every send_after comes from `scripts/send_slot.py` (built in holiday list, no paid service).
 
 ## Hard rules
 - Follow Soliman's saved Utter Sourcing skills (buyer finder, decision-maker finder, outreach
