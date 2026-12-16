@@ -108,3 +108,10 @@ Status: the Sender stays paused. No live workflow, outbox row, date, task, conne
 - PHASE10_KIABI_SUPPRESSION_DESIGN.md (design and tests; not written)
 - PHASE10_ISOLATED_INTEGRATION_TEST.md
 - PHASE10_DASHBOARD_WITHDRAWAL_RECORDS.md
+
+## Phase 11 (16 Dec 2026)
+- PHASE11_REPORT.md (main report)
+- PHASE11_JANIE_JACK_ROUTE_AND_SKIPLIST.md (route, skip-list gap)
+- PHASE11_DASHBOARD_DECISIONS_6_10_11_12.md (live state, withdrawal options)
+- PHASE11_N8N_TEST_COPY_PLAN.md (plan only)
+- PHASE11_CHATGPT_REVIEWER_502_INVESTIGATION.md
