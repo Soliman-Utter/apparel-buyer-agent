@@ -1,0 +1,19 @@
+{
+  "_status": "DEVELOPMENT PROPOSAL. Not used by any live workflow. Values marked PROPOSED need Soliman's approval.",
+  "approvers": ["soliman@uttersourcing.com"],
+  "approval_code_pattern": "^[A-Za-z0-9]{32}$",
+  "sendable_status": "approved",
+  "review_status": "review_required",
+  "max_per_run": 5,
+  "overdue_minutes": 60,
+  "send_window_local": ["10:00", "11:29"],
+  "limits": {
+    "company_per_rolling_7_days": 2,
+    "contact_total_sent": 3,
+    "cold_step_spacing_days": 5,
+    "spacing_exempt_steps": ["greeting", "reply"],
+    "_evidence": "Historical simulation, HISTORICAL_LIMIT_SIMULATION_REPORT.md. PROPOSED."
+  },
+  "suppression_sources": ["data/do-not-contact.csv", "central suppression table (not yet created)"],
+  "suppression_verified": false
+}

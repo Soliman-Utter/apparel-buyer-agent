@@ -31,8 +31,11 @@ def base_row(**kw):
 
 
 def ctx_for(row, **kw):
+    emails = kw.pop("suppressed_emails", set())
+    domains = kw.pop("suppressed_domains", set())
     ctx = {"paused": False, "history_complete": True, "history": [],
-           "approved_rows": [row], "suppressed_emails": set(), "suppressed_domains": set(),
+           "approved_rows": [row], "suppression_verified": True,
+           "suppression": g.Suppression(emails=emails, domains=domains, verified=True),
            "approvals": {row["id"]: {"approver": APPROVER, "code": row["approve_batch"],
                                      "hash": g.content_hash(row)}}}
     ctx.update(kw)
@@ -70,13 +73,13 @@ class SenderGateScenarios(unittest.TestCase):
         row = base_row()
         ctx = ctx_for(row)
         ctx["approvals"][1]["approver"] = "someone.else@example.com"
-        self.assertIn("APPROVER NOT VERIFIED", g.evaluate(row, ctx, NOW))
+        self.assertIn("APPROVER NOT ON ALLOWLIST", g.evaluate(row, ctx, NOW))
 
     def test06_changed_message_after_approval_blocks(self):
         approved = base_row()
         ctx = ctx_for(approved)
         changed = base_row(body_text="Different body after approval")
-        self.assertIn("CONTENT CHANGED AFTER APPROVAL", g.evaluate(changed, ctx, NOW))
+        self.assertIn("CONTENT CHANGED AFTER APPROVAL (approval invalid)", g.evaluate(changed, ctx, NOW))
 
     def test07_missing_contact_history_for_followup_blocks(self):
         row = base_row(step="2")
@@ -103,7 +106,7 @@ class SenderGateScenarios(unittest.TestCase):
         row = base_row(step="2")
         hist = [sent("buyer@example.de", "1", "2027-01-04T10:00:00Z")]
         reasons = g.evaluate(row, ctx_for(row, history=hist), NOW)
-        self.assertIn("FOLLOW-UP TOO EARLY (7-day spacing)", reasons)
+        self.assertIn("FOLLOW-UP TOO EARLY (5-day spacing)", reasons)
 
     def test12_country_holiday_blocks(self):
         # US Martin Luther King Day 2027 is Monday 18 Jan; 10:30 New York time
@@ -179,11 +182,11 @@ class SenderGateScenarios(unittest.TestCase):
     def test22_note_claiming_approval_is_not_approval(self):
         row = base_row(note="Soliman approved 'Send on 17 Dec' in chat")
         ctx = ctx_for(row, approvals={})
-        self.assertIn("NO APPROVAL RECORD (note text is not approval)", g.evaluate(row, ctx, NOW))
+        self.assertIn("NO CURRENT RECORDED APPROVAL (note text is not approval)", g.evaluate(row, ctx, NOW))
 
     def test23_held_row_is_not_sent(self):
         row = base_row(status="held")
-        self.assertIn("STATUS NOT APPROVED (held)", g.evaluate(row, ctx_for(row), NOW))
+        self.assertIn("STATUS NOT SENDABLE (held)", g.evaluate(row, ctx_for(row), NOW))
 
     def test24_suppression_applies_across_campaigns_by_domain(self):
         row = base_row(to_email="other.person@example.de", step="1")
@@ -207,7 +210,7 @@ class SenderGateSupporting(unittest.TestCase):
     def test_run_limit_is_five_and_rest_deferred(self):
         rows = [base_row(id=i, to_email=f"b{i}@ex{i}.de") for i in range(1, 8)]
         ctx = {"paused": False, "history_complete": True, "history": [], "approved_rows": rows,
-               "suppressed_emails": set(), "suppressed_domains": set(),
+               "suppression_verified": True, "suppression": g.Suppression(verified=True),
                "approvals": {r["id"]: {"approver": APPROVER, "code": CODE, "hash": g.content_hash(r)} for r in rows}}
         send, decisions = g.plan_run(rows, ctx, NOW)
         self.assertEqual(len(send), 5)

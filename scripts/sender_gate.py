@@ -1,13 +1,14 @@
 """Offline send gate for the buyer outreach Sender (DEVELOPMENT ONLY, NOT DEPLOYED).
 
-Every row must pass evaluate() immediately before it is sent. A row that
-produces any reason is blocked and the reasons are logged. Nothing is ever
-rescheduled automatically: overdue rows are reported for individual review.
+Routing for every row:
+  SEND             all checks pass and a recorded, current approval exists
+  WAIT             the planned time is still in the future
+  REVIEW_REQUIRED  overdue, failed, or already in review: never sent, never moved,
+                   released only by a new recorded approval from Soliman
+  BLOCKED          any other failed control (fail closed)
 
-Standard library only. Run tests from the repository root:
-    python3 -I -m unittest discover -s tests -v
-
-Constants marked PROPOSED need Soliman's approval before any live use.
+Nothing here reschedules a row. Standard library only.
+Run tests from the repository root:  python3 -I -m unittest discover -s tests -v
 """
 import contextlib
 import datetime as dt
@@ -19,17 +20,31 @@ import re
 import sys
 from zoneinfo import ZoneInfo
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 import send_slot  # noqa: E402
 
-APPROVAL_CODE_RE = re.compile(r"^[A-Za-z0-9]{32}$")
-APPROVERS = {"soliman@uttersourcing.com"}   # PROPOSED: verified approver allowlist
-MAX_PER_RUN = 5                             # kept: existing five-per-run maximum
-MAX_OVERDUE_MINUTES = 60                    # same lookback as the live Sender
-WINDOW_START, WINDOW_END = 10 * 60, 11 * 60 + 29
-MIN_FOLLOWUP_DAYS = 7                       # PROPOSED: spacing between steps
-MAX_EMAILS_PER_CONTACT = 4                  # PROPOSED: total sent per contact
-MAX_PER_COMPANY_7D = 3                      # PROPOSED: sent per company domain in 7 days
+POLICY_PATH = os.path.join(HERE, "..", "config", "sender_policy.json")
+
+
+def load_policy(path=POLICY_PATH):
+    with open(path) as fh:
+        return json.load(fh)
+
+
+POLICY = load_policy()
+APPROVAL_CODE_RE = re.compile(POLICY["approval_code_pattern"])
+APPROVERS = {a.strip().lower() for a in POLICY["approvers"]}
+MAX_PER_RUN = POLICY["max_per_run"]
+MAX_OVERDUE_MINUTES = POLICY["overdue_minutes"]
+WINDOW_START = 10 * 60
+WINDOW_END = 11 * 60 + 29
+MIN_FOLLOWUP_DAYS = POLICY["limits"]["cold_step_spacing_days"]
+MAX_EMAILS_PER_CONTACT = POLICY["limits"]["contact_total_sent"]
+MAX_PER_COMPANY_7D = POLICY["limits"]["company_per_rolling_7_days"]
+
+COMPANY_SUFFIXES = {"ltd", "limited", "inc", "gmbh", "group", "co", "kg", "kgaa", "bv", "ab", "llc",
+                    "sa", "srl", "plc", "the", "and", "uk", "nl", "se", "de", "ca", "us"}
 
 
 def parse_utc(value):
@@ -43,24 +58,122 @@ def norm_email(value):
     return str(value or "").strip().lower()
 
 
+def norm_domain(value):
+    d = str(value or "").strip().lower()
+    return d[4:] if d.startswith("www.") else d
+
+
+def company_key(name, domain=""):
+    """Deterministic company key: normalised name without legal suffixes, else the domain."""
+    words = re.sub(r"[^a-z0-9 ]", " ", str(name or "").lower()).split()
+    words = [w for w in words if w not in COMPANY_SUFFIXES]
+    return " ".join(words) or norm_domain(domain)
+
+
+def dup_key(email, step):
+    return (norm_email(email), send_slot.normalise_step(step) or str(step))
+
+
 def content_hash(row):
     """Hash of everything the buyer reads. The signature is added later, so it is excluded."""
     payload = {k: str(row.get(k) or "") for k in ("to_email", "subject", "body_text", "step")}
     return hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
+class ApprovalStore:
+    """Append-only record of Soliman's approvals. Approval is valid only for the exact content approved."""
+
+    def __init__(self, path):
+        self.path = path
+        self.events = []
+        if os.path.exists(path):
+            with open(path) as fh:
+                self.events = [json.loads(line) for line in fh if line.strip()]
+
+    def _append(self, event):
+        self.events.append(event)
+        with open(self.path, "a") as fh:
+            fh.write(json.dumps(event, ensure_ascii=False) + "\n")
+
+    def record(self, row, approver, code, now):
+        """Record an approval. Refuses any approver not on the central allowlist."""
+        if norm_email(approver) not in APPROVERS:
+            raise PermissionError("UNAUTHORISED APPROVER: not on the central allowlist")
+        if not APPROVAL_CODE_RE.match(str(code or "")):
+            raise ValueError("APPROVAL CODE INVALID FORMAT")
+        self._append({"event": "approve", "row_id": str(row["id"]), "approver": norm_email(approver),
+                      "code": code, "content_hash": content_hash(row), "recorded_at": now.isoformat()})
+
+    def invalidate_if_changed(self, row, now):
+        """Record an invalidation when the content no longer matches the approved hash."""
+        cur = self.current(row)
+        last = self._last_approval(row["id"])
+        if last is not None and cur is None:
+            self._append({"event": "invalidate", "row_id": str(row["id"]),
+                          "reason": "content or code changed after approval", "recorded_at": now.isoformat()})
+            return True
+        return False
+
+    def _last_approval(self, row_id):
+        last = None
+        for ev in self.events:
+            if ev["row_id"] != str(row_id):
+                continue
+            if ev["event"] == "approve":
+                last = ev
+            elif ev["event"] == "invalidate":
+                last = None
+        return last
+
+    def current(self, row):
+        """The recorded approval if it is still valid for this exact content, else None."""
+        ap = self._last_approval(row["id"])
+        if ap is None or ap["content_hash"] != content_hash(row):
+            return None
+        return ap
+
+    def as_context(self, rows):
+        out = {}
+        for r in rows:
+            ap = self.current(r)
+            if ap is not None:
+                out[r["id"]] = {"approver": ap["approver"], "code": ap["code"], "hash": ap["content_hash"]}
+        return out
+
+
+class Suppression:
+    """Central suppression: email, domain and company. Missing or unverified source blocks everything."""
+
+    def __init__(self, emails=(), domains=(), companies=(), verified=False):
+        self.emails = {norm_email(e) for e in emails}
+        self.domains = {norm_domain(d) for d in domains}
+        self.companies = {company_key(c) for c in companies}
+        self.verified = verified
+
+    def check(self, email, domain, company):
+        if norm_email(email) in self.emails:
+            return "SUPPRESSED: email"
+        if norm_domain(domain) in self.domains:
+            return "SUPPRESSED: domain"
+        if company_key(company, domain) in self.companies:
+            return "SUPPRESSED: company"
+        return None
+
+
 def evaluate(row, ctx, now):
-    """Return a list of block reasons. An empty list means the row may be sent now."""
+    """Return a list of block reasons. Overdue rows get an OVERDUE reason (routed to review)."""
     reasons = []
     rid = row.get("id")
     if ctx.get("paused"):
         reasons.append("GLOBAL PAUSE ACTIVE")
     if not ctx.get("history_complete", False):
         reasons.append("CONTACT HISTORY NOT RECONCILED (fail closed)")
-    if row.get("skip"):
-        reasons.append("ON HARD-CODED SKIP LIST (not a control; shown for audit)")
-    if row.get("status") != "approved":
-        reasons.append(f"STATUS NOT APPROVED ({row.get('status')})")
+    if not ctx.get("suppression_verified", False):
+        reasons.append("SUPPRESSION LIST NOT VERIFIED (fail closed)")
+    if row.get("status") == POLICY["review_status"]:
+        reasons.append("ALREADY IN REVIEW_REQUIRED: needs a new recorded approval")
+    elif row.get("status") != POLICY["sendable_status"]:
+        reasons.append(f"STATUS NOT SENDABLE ({row.get('status')})")
     if row.get("sent_at"):
         reasons.append("ALREADY SENT (idempotency)")
 
@@ -70,28 +183,29 @@ def evaluate(row, ctx, now):
         return reasons
 
     email = norm_email(row.get("to_email"))
-    if "@" not in email:
+    domain = email.split("@", 1)[1] if "@" in email else ""
+    if not domain:
         reasons.append("NO VALID EMAIL")
-        domain = ""
-    else:
-        domain = email.split("@", 1)[1]
 
     code = row.get("approve_batch") or ""
     if not APPROVAL_CODE_RE.match(code):
         reasons.append("APPROVAL CODE MISSING OR INVALID")
     appr = (ctx.get("approvals") or {}).get(rid)
     if appr is None:
-        reasons.append("NO APPROVAL RECORD (note text is not approval)")
+        reasons.append("NO CURRENT RECORDED APPROVAL (note text is not approval)")
     else:
         if norm_email(appr.get("approver")) not in APPROVERS:
-            reasons.append("APPROVER NOT VERIFIED")
+            reasons.append("APPROVER NOT ON ALLOWLIST")
         if appr.get("code") != code:
             reasons.append("APPROVAL CODE MISMATCH")
         if appr.get("hash") != content_hash(row):
-            reasons.append("CONTENT CHANGED AFTER APPROVAL")
+            reasons.append("CONTENT CHANGED AFTER APPROVAL (approval invalid)")
 
-    if email in ctx.get("suppressed_emails", set()) or domain in ctx.get("suppressed_domains", set()):
-        reasons.append("SUPPRESSED (opt-out, do-not-contact or bounce)")
+    sup = ctx.get("suppression")
+    if sup is not None:
+        hit = sup.check(email, domain, row.get("company"))
+        if hit:
+            reasons.append(hit)
     if step == "greeting" and not row.get("active_conversation"):
         reasons.append("GREETING WITHOUT CONFIRMED ACTIVE CONVERSATION")
 
@@ -103,7 +217,7 @@ def evaluate(row, ctx, now):
     if t > now:
         reasons.append("NOT YET DUE")
     elif now - t > dt.timedelta(minutes=MAX_OVERDUE_MINUTES):
-        reasons.append("OVERDUE: individual review required, never auto-moved")
+        reasons.append("OVERDUE: review required, never auto-moved or auto-sent")
 
     country, tz, region = row.get("country"), row.get("tz"), row.get("region", "")
     if not country or not tz:
@@ -129,68 +243,97 @@ def evaluate(row, ctx, now):
     if any(send_slot.normalise_step(h.get("step")) == step for h in sent):
         reasons.append("DUPLICATE CONTACT+STEP (already sent)")
     twins = [o.get("id") for o in ctx.get("approved_rows", [])
-             if o.get("id") != rid and not o.get("skip") and o.get("status") == "approved"
-             and norm_email(o.get("to_email")) == email
-             and send_slot.normalise_step(o.get("step")) == step]
+             if o.get("id") != rid and o.get("status") == POLICY["sendable_status"]
+             and dup_key(o.get("to_email"), o.get("step")) == dup_key(email, step)]
     if twins:
-        reasons.append(f"DUPLICATE CONTACT+STEP (other sendable row {twins})")
+        reasons.append(f"DUPLICATE CONTACT+STEP (other row {twins})")
     if step in ("2", "3") and not sent:
         reasons.append("MISSING CONTACT HISTORY for follow-up")
     if len(sent) >= MAX_EMAILS_PER_CONTACT:
         reasons.append("CONTACT LIMIT REACHED")
     if step in ("2", "3") and sent:
-        last = max(parse_utc(h["sent_at"]) for h in sent if h.get("sent_at"))
-        if t - last < dt.timedelta(days=MIN_FOLLOWUP_DAYS):
-            reasons.append("FOLLOW-UP TOO EARLY (7-day spacing)")
+        last = max((parse_utc(h["sent_at"]) for h in sent if h.get("sent_at")), default=None)
+        if last is not None and t - last < dt.timedelta(days=MIN_FOLLOWUP_DAYS):
+            reasons.append(f"FOLLOW-UP TOO EARLY ({MIN_FOLLOWUP_DAYS}-day spacing)")
+    ckey = company_key(row.get("company"), domain)
+    def same_company(h):
+        hd = norm_domain(h.get("domain") or norm_email(h.get("email")).split("@")[-1])
+        return hd == domain or company_key(h.get("company"), hd) == ckey
+
     recent = [h for h in history if h.get("status") == "sent" and h.get("sent_at")
-              and norm_email(h.get("email")).split("@")[-1] == domain
-              and abs(t - parse_utc(h["sent_at"])) < dt.timedelta(days=MIN_FOLLOWUP_DAYS)]
+              and same_company(h) and abs(t - parse_utc(h["sent_at"])) < dt.timedelta(days=7)]
     if len(recent) >= MAX_PER_COMPANY_7D:
-        reasons.append("COMPANY LIMIT REACHED (7 days)")
+        reasons.append("COMPANY LIMIT REACHED (rolling 7 days)")
     return reasons
 
 
+def route(row, ctx, now):
+    """Return (state, reasons). States: SEND, WAIT, REVIEW_REQUIRED, BLOCKED."""
+    reasons = evaluate(row, ctx, now)
+    if not reasons:
+        return "SEND", []
+    if reasons == ["NOT YET DUE"]:
+        return "WAIT", reasons
+    review = [r for r in reasons if r.startswith("OVERDUE") or r.startswith("ALREADY IN REVIEW_REQUIRED")]
+    if review or row.get("status") == "failed":
+        return "REVIEW_REQUIRED", reasons + (["FAILED SEND: retry only after review"] if row.get("status") == "failed" else [])
+    return "BLOCKED", reasons
+
+
 def plan_run(rows, ctx, now, max_per_run=MAX_PER_RUN):
-    """Decide which rows may send in one run. Never changes a row."""
+    """Decide which rows may send in one run. Never changes a row, never reschedules one."""
+    # Deterministic duplicate detection: a key shared by two sendable rows blocks both.
+    keys = {}
+    for r in rows:
+        if r.get("status") == POLICY["sendable_status"]:
+            keys.setdefault(dup_key(r.get("to_email"), r.get("step")), []).append(r.get("id"))
+    collide = {i for ids in keys.values() if len(ids) > 1 for i in ids}
+
     send, decisions = [], []
     for row in sorted(rows, key=lambda x: str(x.get("send_after"))):
-        reasons = evaluate(row, ctx, now)
-        if not reasons and len(send) >= max_per_run:
-            reasons = ["DEFERRED: run limit reached (not blocked by a rule)"]
-            deferred = True
-        else:
-            deferred = False
-        allowed = not reasons
-        decisions.append({"id": row.get("id"), "allowed": allowed, "deferred": deferred, "reasons": reasons})
-        if allowed:
+        state, reasons = route(row, ctx, now)
+        if row.get("id") in collide:
+            state, reasons = "BLOCKED", reasons + ["DUPLICATE KEY COLLISION (both rows blocked)"]
+        deferred = False
+        if state == "SEND" and len(send) >= max_per_run:
+            state, deferred = "WAIT", True
+            reasons = ["DEFERRED: run limit reached (not a rule block)"]
+        decisions.append({"id": row.get("id"), "state": state, "deferred": deferred, "reasons": reasons})
+        if state == "SEND":
             send.append(row.get("id"))
     return send, decisions
 
 
 def overdue_rows(rows, resume_at):
-    """Rows that would be overdue if the Sender resumed at resume_at. Report only."""
+    """Approved rows that would be overdue if the Sender resumed at resume_at. Report only."""
     cutoff = parse_utc(resume_at) - dt.timedelta(minutes=MAX_OVERDUE_MINUTES)
-    return [r for r in rows if r.get("status") == "approved" and not r.get("skip")
+    return [r for r in rows if r.get("status") == POLICY["sendable_status"] and r.get("send_after")
             and parse_utc(r["send_after"]) < cutoff]
 
 
 class ClaimStore:
-    """Claim a row before sending, so a retry or a second run cannot send it again."""
+    """Claim a row before sending. Every claim takes an exclusive file lock and re-reads the file,
+    so concurrent processes and restarts cannot both claim the same row."""
 
     def __init__(self, path):
         self.path = path
-        self.data = json.load(open(path)) if os.path.exists(path) else {}
+
+    def _read(self):
+        return json.load(open(self.path)) if os.path.exists(self.path) else {}
 
     def claim(self, row_id, run_id):
         key = str(row_id)
-        if key in self.data:
-            return False
-        self.data[key] = {"run": run_id, "at": dt.datetime.now(dt.timezone.utc).isoformat()}
-        tmp = self.path + ".tmp"
-        with open(tmp, "w") as fh:
-            json.dump(self.data, fh)
-        os.replace(tmp, self.path)
-        return True
+        with open(self.path + ".lock", "w") as lf:
+            fcntl.flock(lf, fcntl.LOCK_EX)
+            data = self._read()
+            if key in data:
+                return False
+            data[key] = {"run": run_id, "at": dt.datetime.now(dt.timezone.utc).isoformat()}
+            tmp = self.path + ".tmp"
+            with open(tmp, "w") as fh:
+                json.dump(data, fh)
+            os.replace(tmp, self.path)
+            return True
 
 
 @contextlib.contextmanager

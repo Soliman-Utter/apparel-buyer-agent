@@ -1,0 +1,112 @@
+{
+  "_status": "TARGET STATE for the permission-reduction plan. Not applied to any live task.",
+  "tasks": {
+    "trig_01J74jzPU38RXfeq8b65AwbH": {
+      "name": "Utter Sourcing – Buyer hunting daily run",
+      "role": "research",
+      "allowed_connectors": [
+        "Claude_Docs",
+        "Google_Drive",
+        "Google_Sheets",
+        "ChatGPT_Reviewer",
+        "n8n"
+      ],
+      "allowed_tools": {
+        "Google_Drive": [
+          "search_files",
+          "read_file_content",
+          "get_file_metadata"
+        ],
+        "Google_Sheets": [
+          "get_values",
+          "get_spreadsheet"
+        ],
+        "Claude_Docs": [
+          "read",
+          "query"
+        ],
+        "n8n": [
+          "get_data_table_rows",
+          "search_data_tables",
+          "get_workflow_details",
+          "get_instance_activity",
+          "search_workflow_executions"
+        ],
+        "ChatGPT_Reviewer": [
+          "chatgpt_reviewer"
+        ]
+      },
+      "removed_connectors": [
+        "Microsoft_365",
+        "snov_io",
+        "Apollo_io",
+        "Claude_Code_Remote"
+      ],
+      "write_access": {
+        "n8n": "none",
+        "google_drive": "none",
+        "google_sheets": "none"
+      }
+    },
+    "trig_01EN5mahSZQggC7XTPm68Fvv": {
+      "name": "Apparel buyer daily run",
+      "role": "research_with_draft_writes",
+      "allowed_connectors": [
+        "Google-Drive",
+        "n8n",
+        "Apollo-io",
+        "snov-io",
+        "Supermetrics-Marketing-Analytics",
+        "ChatGPT-Reviewer"
+      ],
+      "allowed_tools": {
+        "Google-Drive": [
+          "search_files",
+          "read_file_content",
+          "get_file_metadata"
+        ],
+        "n8n": [
+          "get_data_table_rows",
+          "search_data_tables",
+          "add_data_table_rows"
+        ],
+        "Apollo-io": [
+          "apollo_mixed_companies_search",
+          "apollo_mixed_people_api_search",
+          "apollo_organizations_enrich"
+        ],
+        "snov-io": [
+          "app_database_search_companies",
+          "app_domain_search_company_data"
+        ],
+        "ChatGPT-Reviewer": [
+          "chatgpt_reviewer"
+        ],
+        "Supermetrics-Marketing-Analytics": []
+      },
+      "forbidden_tools": [
+        "outlook_send_mail",
+        "outlook_send_draft",
+        "outlook_forward_mail",
+        "li_send_message",
+        "li_send_inline_message_realtime",
+        "li_in_mail",
+        "campaign_set_state",
+        "campaign_recipients_manage",
+        "emailer_messages_send_now",
+        "emailer_campaigns_approve",
+        "emailer_campaigns_add_contact_ids"
+      ],
+      "write_rules": {
+        "n8n_rows": "add draft rows only; never status approved; never update existing rows"
+      },
+      "git": {
+        "push_allowed": [
+          "claude/*"
+        ],
+        "push_to_main": false
+      },
+      "_note_on_approved_path": "The 'AFTER APPROVAL' path in the current prompt is removed in the target state."
+    }
+  }
+}

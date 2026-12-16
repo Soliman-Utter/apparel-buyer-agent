@@ -24,3 +24,22 @@ An earlier version of the 146-row table in this session had 46 rows filled in fr
 - Reconciled rulebook with DECISION REQUIRED items: NOT written in this pass.
 - Claude Code deny and ask rules and hook proposals with bypass tests: NOT written in this pass.
 - Live configuration re-verification of the two scheduled tasks and the Sender: NOT done in this pass (based on session-1 readings).
+
+## Phase 2 (development only, 16 Dec 2026, second pass)
+Deliverables (in this folder):
+1. `1_SENDER_RECOVERY_AND_OVERDUE_PROTECTION_SPEC.md`
+2. `2_BUYER_TASK_PERMISSION_REDUCTION_PLAN.md`
+3. `3_CENTRAL_APPROVAL_AND_SUPPRESSION_DESIGN.md`
+4. `4_DUPLICATE_AND_CONTACT_HISTORY_CONTROL_SPEC.md`
+5. `5_HISTORICAL_LIMIT_SIMULATION_REPORT.md`
+6. `6_REGRESSION_TEST_REPORT.md`
+7. `7_PRODUCTION_CHANGE_AND_ROLLBACK_PLAN.md`
+- `RECOVERY_REPORT_BY_RESUME_DATE.md` and `recovery_by_date.txt`
+
+Code and config (repository root):
+- `scripts/sender_gate.py`: routing (SEND, WAIT, REVIEW_REQUIRED, BLOCKED), ApprovalStore, Suppression, company and duplicate keys, locked ClaimStore.
+- `config/sender_policy.json`: central approver allowlist, limits (PROPOSED), suppression status.
+- `config/buyer_task_permissions.json`: TARGET permission spec for both buyer tasks (not applied to any live task).
+- `tests/test_sender_controls.py`: 39 offline tests.
+
+Status: the Sender stays paused. No live workflow, outbox row, date, task, connector, credential or approval was changed in this phase. Nothing was sent, no credits were spent, nothing was merged or deployed.
