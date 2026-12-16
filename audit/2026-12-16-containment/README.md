@@ -52,3 +52,11 @@ Status: the Sender stays paused. No live workflow, outbox row, date, task, conne
 - B_APPROVAL_AND_SUPPRESSION_SCHEMAS.md: proposed schemas, no live tables created.
 - D_E_BUYER_TASK_PERMISSIONS_AND_PLAN.md: buyer task configuration read; implementation plan.
 - IMPLEMENTATION_READINESS_REPORT_16DEC.md: final readiness report. Not production ready.
+
+## Phase 5 (16 Dec 2026, read-only and preparation)
+- PHASE5_KIABI_SUPPRESSION_AND_INVESTIGATION.md
+- PHASE5_BRAX_JANIE_RECONCILIATION.md
+- PHASE5_COMPANY_MAPPING_REVIEW.md
+- PHASE5_DASHBOARD_DECISIONS_REVIEW.md
+- PHASE5_LEAD_DB_COVERAGE.md
+- PHASE5_PRODUCTION_READINESS_MATRIX.md
