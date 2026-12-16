@@ -11,7 +11,7 @@ Only these four records in `dashboard_decisions` (data table XHYWfO5qdxhQ22ot, p
 | 11 | Sender: run only in buyers' sending hours on weekdays | manual | approved | (empty) | 2026-12-12T09:47:58Z | Approved – Claude will make this change in its next session |
 | 12 | Open January follow-ups with a short New Year wish | manual | approved | (empty) | 2026-12-12T09:46:52Z | Approved – Claude will make this change in its next session |
 
-Full-table baseline (16 Dec): 19 rows. Statuses: `approved` 4 (6, 10, 11, 12), `done` 10 (2?, see list), `sent_back` 3, `waiting` 1 (16), `test` 1. Re-count immediately before any write.
+Known statuses (16 Dec): `approved` 6, 10, 11, 12; `waiting` 16; `done` 4, 17, 18; `test` 19. A full status count was NOT taken in this phase. Re-count immediately before any write.
 
 ## Who can perform the change
 - **Claude:** no tool updates an existing decision row. Not possible.

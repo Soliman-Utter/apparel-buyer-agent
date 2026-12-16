@@ -1,6 +1,6 @@
 # Phase 14. Apparel daily task: containment options and revised prompt PROPOSAL (NOT APPLIED)
 
-Task: `trig_01EN5mahSZQggC7XTPm68Fvv` ("Apparel buyer daily run"). Enabled. Schedule Mon–Fri 09:43 Dhaka. Next run 17 Dec 2026 03:44 UTC. Last run succeeded 16 Dec 03:47 UTC.
+Task: `trig_01EN5mahSZQggC7XTPm68Fvv` ("Apparel buyer daily run"). Enabled. Schedule Mon–Fri 09:43 Dhaka. Next run 17 Dec 2026 03:44 UTC. Last run result: NOT VERIFIED in this phase (not re-read).
 
 ## 1. Current exposure (from the live task record)
 - Prompt step 2 tells it to read CLAUDE.md. CLAUDE.md tells runs to act on `status=approved` manual dashboard items.
