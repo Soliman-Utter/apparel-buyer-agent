@@ -141,19 +141,41 @@ class ApprovalStore:
         return out
 
 
-class Suppression:
-    """Central suppression: email, domain and company. Missing or unverified source blocks everything."""
+def domain_in_scope(domain, scope_domain, include_subdomains=False):
+    """Domain-boundary check. Exact match, or (only if requested) a true subdomain: the recipient
+    domain must END WITH '.' + scope. A substring or suffix without the dot never matches
+    (so 'evilkiabiasia.com' and 'kiabiasia.com.example.net' do not match 'kiabiasia.com')."""
+    d = norm_domain(domain)
+    s = norm_domain(scope_domain)
+    if not d or not s:
+        return False
+    if d == s:
+        return True
+    return include_subdomains and d.endswith("." + s)
 
-    def __init__(self, emails=(), domains=(), companies=(), verified=False):
+
+class Suppression:
+    """Central suppression: email, domain and company. Missing or unverified source blocks everything.
+
+    domains: exact-domain entries. subdomain_domains: entries that also cover true subdomains.
+    """
+
+    def __init__(self, emails=(), domains=(), companies=(), verified=False, subdomain_domains=()):
         self.emails = {norm_email(e) for e in emails}
         self.domains = {norm_domain(d) for d in domains}
+        self.subdomain_domains = {norm_domain(d) for d in subdomain_domains}
         self.companies = {company_key(c) for c in companies}
         self.verified = verified
+
+    def domain_hit(self, domain):
+        if any(domain_in_scope(domain, d, False) for d in self.domains):
+            return True
+        return any(domain_in_scope(domain, d, True) for d in self.subdomain_domains)
 
     def check(self, email, domain, company):
         if norm_email(email) in self.emails:
             return "SUPPRESSED: email"
-        if norm_domain(domain) in self.domains:
+        if self.domain_hit(domain):
             return "SUPPRESSED: domain"
         if company_key(company, domain) in self.companies:
             return "SUPPRESSED: company"
@@ -324,7 +346,10 @@ class ClaimStore:
         self.path = path
 
     def _read(self):
-        return json.load(open(self.path)) if os.path.exists(self.path) else {}
+        if not os.path.exists(self.path):
+            return {}
+        with open(self.path, encoding="utf-8") as fh:
+            return json.load(fh)
 
     def claim(self, row_id, run_id):
         key = str(row_id)

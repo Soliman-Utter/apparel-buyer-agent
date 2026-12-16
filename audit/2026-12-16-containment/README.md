@@ -101,3 +101,10 @@ Status: the Sender stays paused. No live workflow, outbox row, date, task, conne
 - PHASE9_JANIE_CANCELLATION_OPERATION.md
 - PHASE9_DASHBOARD_RECORDS_6_10.md
 - PHASE9_GATE_DEVELOPMENT_REPORT.md
+
+## Phase 10 (16 Dec 2026)
+- PHASE10_REPORT.md (main report)
+- PHASE10_JANIE_CANCELLATION_RESULT.md (not executed; stop conditions)
+- PHASE10_KIABI_SUPPRESSION_DESIGN.md (design and tests; not written)
+- PHASE10_ISOLATED_INTEGRATION_TEST.md
+- PHASE10_DASHBOARD_WITHDRAWAL_RECORDS.md

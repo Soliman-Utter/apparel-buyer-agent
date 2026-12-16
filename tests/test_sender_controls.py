@@ -204,7 +204,8 @@ class DuplicatesAndSuppression(unittest.TestCase):
         self.assertIn("MISSING CONTACT HISTORY for follow-up", g.evaluate(f, ctx([f]), f_now()))
 
     def test_no_hard_coded_id_exclusion_remains_in_control_logic(self):
-        src = open(os.path.join(ROOT, "scripts", "sender_gate.py")).read()
+        with open(os.path.join(ROOT, "scripts", "sender_gate.py"), encoding="utf-8") as fh:
+            src = fh.read()
         self.assertNotIn('row.get("skip")', src)
 
 
