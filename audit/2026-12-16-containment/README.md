@@ -43,3 +43,12 @@ Code and config (repository root):
 - `tests/test_sender_controls.py`: 39 offline tests.
 
 Status: the Sender stays paused. No live workflow, outbox row, date, task, connector, credential or approval was changed in this phase. Nothing was sent, no credits were spent, nothing was merged or deployed.
+
+## Phase 3 (16 Dec 2026, development and offline only)
+- A_CONTACT_HISTORY_RECONCILIATION_146.md / .csv: contact-history reconciliation for the 146 approved rows (ids and company names only).
+- G_TIMEZONE_VALIDATION.md: IANA timezone check, Vancouver and Winnipeg verified.
+- H_LIMIT_IMPACT_146.md: company-by-company limit impact.
+- C_SUPPRESSION_REVIEW.md: suppression sources reviewed; suppression not complete.
+- B_APPROVAL_AND_SUPPRESSION_SCHEMAS.md: proposed schemas, no live tables created.
+- D_E_BUYER_TASK_PERMISSIONS_AND_PLAN.md: buyer task configuration read; implementation plan.
+- IMPLEMENTATION_READINESS_REPORT_16DEC.md: final readiness report. Not production ready.
