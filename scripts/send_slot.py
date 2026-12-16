@@ -366,6 +366,63 @@ def next_slot(country, region, tz, earliest, step="1", seed=None):
     return local, local.astimezone(dt.timezone.utc)
 
 
+WINDOW_START, WINDOW_END = 10 * 60, 11 * 60 + 29  # buyer-local minutes, inclusive
+
+
+def normalise_step(step):
+    """'1', 'Email 1', 'step 2' -> '1'/'2'/'3'; 'greeting' -> 'greeting'; anything else -> None."""
+    s = str(step or "").strip().lower()
+    if "greeting" in s:
+        return "greeting"
+    digits = "".join(ch for ch in s if ch.isdigit())
+    return digits if digits in ("1", "2", "3") else None
+
+
+def check_rows(rows):
+    """Validate outbox rows (dicts with id, company, send_after, tz, country, region, step).
+
+    Returns (problems, checked). Every row that is not clearly fine is a problem:
+    unknown step labels, missing time zone or country, times outside 10:00-11:29
+    buyer local time, weekends, holidays and the year end break.
+    """
+    problems = []
+    checked = 0
+    for r in rows:
+        ident = f"id={r.get('id')} {r.get('company', '')}".strip()
+        step = normalise_step(r.get("step"))
+        if step is None:
+            problems.append(f"UNKNOWN STEP {ident}: step={r.get('step')!r}")
+            continue
+        if step == "greeting":
+            continue  # holiday greetings are never blocked by the holiday rule
+        checked += 1
+        if not r.get("country"):
+            problems.append(f"UNKNOWN COUNTRY {ident}")
+            continue
+        if not r.get("tz"):
+            problems.append(f"UNKNOWN TZ {ident}: time zone missing")
+            continue
+        try:
+            utc = dt.datetime.fromisoformat(str(r["send_after"]).replace("Z", "+00:00"))
+        except (KeyError, ValueError):
+            problems.append(f"BAD send_after {ident}")
+            continue
+        if not known(r["country"]):
+            problems.append(f"NO HOLIDAY LIST {ident}: {r['country']}")
+        local = utc.astimezone(ZoneInfo(r["tz"]))
+        minutes = local.hour * 60 + local.minute
+        if not WINDOW_START <= minutes <= WINDOW_END:
+            problems.append(f"OUTSIDE WINDOW {ident}: {local:%a %d %b %H:%M} {r['tz']} (allowed 10:00-11:29)")
+        try:
+            why = blocked(local.date(), r["country"], r.get("region", ""))
+        except SystemExit as exc:  # e.g. KR lunar table has no entry for that year
+            problems.append(f"UNKNOWN HOLIDAY DATA {ident}: {exc}")
+            continue
+        if why:
+            problems.append(f"BLOCKED {ident} {local.date()}: {why}")
+    return problems, checked
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -394,21 +451,11 @@ def main():
         for d, name in sorted(holidays(a.country, a.year, a.region).items()):
             print(d.isoformat(), d.strftime("%a"), name)
     else:
-        rows = json.load(sys.stdin)
-        bad = 0
-        for r in rows:
-            if str(r.get("step", "")) not in ("1", "2", "3"):
-                continue  # greetings and replies are not blocked by this rule
-            if not known(r["country"]):
-                print(f"UNKNOWN id={r.get('id')} {r.get('company','')}: no holiday list for {r['country']}")
-            utc = dt.datetime.fromisoformat(r["send_after"].replace("Z", "+00:00"))
-            local = utc.astimezone(ZoneInfo(r["tz"])) if r.get("tz") else utc
-            why = blocked(local.date(), r["country"], r.get("region", ""))
-            if why:
-                bad += 1
-                print(f"BLOCKED id={r.get('id')} {r.get('company','')} {local.date()}: {why}")
-        print(f"{len(rows)} rows checked, {bad} blocked")
-        sys.exit(1 if bad else 0)
+        problems, checked = check_rows(json.load(sys.stdin))
+        for p in problems:
+            print(p)
+        print(f"{checked} rows checked (greetings excluded), {len(problems)} problems")
+        sys.exit(1 if problems else 0)
 
 
 if __name__ == "__main__":
