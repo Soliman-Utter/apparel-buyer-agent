@@ -131,3 +131,11 @@ Status: the Sender stays paused. No live workflow, outbox row, date, task, conne
 - PHASE13_B_JANIE_DECISION_PREFLIGHT.md (approval required)
 - PHASE13_D_REVIEWER_INVESTIGATION_AND_TEST_PROPOSAL.md (approval required)
 - PHASE13_E_N8N_UNCERTAINTIES.md
+
+## Phase 14 (16 Dec 2026)
+- PHASE14_REPORT.md (main report)
+- PHASE14_APPAREL_CONTAINMENT.md (pause options, revised prompt proposal)
+- PHASE14_DASHBOARD_OPERATION_6_10_11_12.md (exact operation, not written)
+- PHASE14_JANIE_DECISION_PROPOSAL.md (not created)
+- PHASE14_BUYER_HUNTING_PERMISSIONS.md (proposal, not applied)
+- PHASE14_REVIEWER_TEST_REQUEST.md (not run)
