@@ -94,3 +94,10 @@ Status: the Sender stays paused. No live workflow, outbox row, date, task, conne
 - PHASE8_77_ROW_STATUS.md
 - PHASE8_PRODUCTION_CONTROL_PREPARATION.md
 - PHASE8_READINESS_REGISTER_35.csv
+
+## Phase 9 (16 Dec 2026, approved limited actions; live writes awaiting confirmation)
+- PHASE9_REPORT.md (main report)
+- PHASE9_KIABI_LIVE_WRITE_FOR_APPROVAL.md
+- PHASE9_JANIE_CANCELLATION_OPERATION.md
+- PHASE9_DASHBOARD_RECORDS_6_10.md
+- PHASE9_GATE_DEVELOPMENT_REPORT.md

@@ -23,7 +23,7 @@ NOW = dt.datetime(2027, 1, 5, 9, 25, tzinfo=dt.timezone.utc)  # 10:25 Berlin, Tu
 
 def base_row(**kw):
     row = {"id": 1, "company": "Test Co", "to_email": "Buyer@Example.de", "step": "1",
-           "status": "approved", "send_after": "2027-01-05T09:20:00Z", "tz": "Europe/Berlin",
+           "status": "approved", "send_after": "2027-01-05T09:20:00Z", "tz": "Europe/Berlin", "tz_verified": True,
            "country": "DE", "region": "", "approve_batch": CODE, "subject": "Hello",
            "body_text": "Body text", "sent_at": None, "skip": False}
     row.update(kw)

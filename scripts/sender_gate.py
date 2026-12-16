@@ -222,6 +222,8 @@ def evaluate(row, ctx, now):
     country, tz, region = row.get("country"), row.get("tz"), row.get("region", "")
     if not country or not tz:
         reasons.append("MISSING COUNTRY OR TIME ZONE")
+    elif row.get("tz_verified") is not True:
+        reasons.append("TIME ZONE NOT VERIFIED FROM A SOURCE (fail closed; company HQ is not a source)")
     else:
         if not send_slot.known(country):
             reasons.append(f"NO HOLIDAY LIST FOR {country} (fail closed)")
@@ -239,7 +241,10 @@ def evaluate(row, ctx, now):
 
     history = ctx.get("history", [])
     hist = [h for h in history if norm_email(h.get("email")) == email]
-    sent = [h for h in hist if h.get("status") == "sent"]
+    replied = [h for h in hist if h.get("status") == "replied"]
+    if replied and step in ("1", "2", "3"):
+        reasons.append("CONTACT HAS REPLIED: cold steps stopped (reply handling is with Soliman)")
+    sent = [h for h in hist if h.get("status") in ("sent", "replied")]
     if any(send_slot.normalise_step(h.get("step")) == step for h in sent):
         reasons.append("DUPLICATE CONTACT+STEP (already sent)")
     twins = [o.get("id") for o in ctx.get("approved_rows", [])
