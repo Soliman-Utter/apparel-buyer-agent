@@ -139,3 +139,6 @@ Status: the Sender stays paused. No live workflow, outbox row, date, task, conne
 - PHASE14_JANIE_DECISION_PROPOSAL.md (not created)
 - PHASE14_BUYER_HUNTING_PERMISSIONS.md (proposal, not applied)
 - PHASE14_REVIEWER_TEST_REQUEST.md (not run)
+
+## Phase 16 (16 Dec 2026)
+- PHASE16_BUYER_HUNTING_AUDIT.md (read-only audit, permission matrix, prompt proposal, suspension recommendation)
