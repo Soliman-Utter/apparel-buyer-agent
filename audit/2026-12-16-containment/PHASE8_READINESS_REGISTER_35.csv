@@ -1,0 +1,36 @@
+item,readiness_item,owner,evidence_required,status,acceptance_test
+1,Sender paused and unpublished,Soliman (owner),"Workflow status read (active false, not_published)",VERIFIED (16 Dec),Status re-read shows active false and not_published
+2,Approval code enforced by Sender,Claude (dev) with Soliman sign-off,"Gate test: send blocked for empty code, against a copy of the 146 rows",NOT VERIFIED,Rows without code are blocked; rows with code and matching hash pass
+3,Approver and content-hash record,Soliman (approver list),Approver allowlist and hash table design,NOT VERIFIED,Only soliman@ approver accepted; hash change invalidates approval
+4,Approval invalidation on content change,Claude (dev),Unit test on gate,NOT VERIFIED,Edited body makes an approved row unsendable
+5,Contact-history reconciliation (146),"Soliman (evidence), Claude (reconciliation)",Dated first-send evidence per row,PARTIALLY VERIFIED,Each row has a dated history record or stays blocked
+6,Duplicate prevention in live system,Claude (dev),Duplicate-key unit tests and copy test,NOT VERIFIED,Duplicate contact and step blocked; limit tests pass
+7,Suppression source,"Soliman (approve), Claude (build table design)",Suppression table spec and copy test,BLOCKED,Suppressed domain blocked across all campaigns
+8,Kiabi suppression (kiabiasia.com),Soliman (approval),Written approval and record,BLOCKED,Record present; send to kiabiasia.com blocked
+9,Buyer time-zone verification,Soliman (source of truth per buyer),Verified zone per buyer from a reliable source,BLOCKED,Gate blocks any row with unverified zone
+10,Holiday rule in live Sender,Claude (dev),Holiday tests incl. unknown year,NOT VERIFIED,Unknown year blocks; holiday blocks
+11,Company and contact limits,Soliman (approve limits),Simulation on copy of 146 rows,PARTIALLY VERIFIED,Limits enforced; over-limit rows blocked
+12,Company merges (21 groups),Soliman,Individual decision per group,BLOCKED,Only approved merges change keys
+13,Overdue-node replacement,"Soliman (approve removal), Claude (dev)",Workflow copy test,PARTIALLY VERIFIED,"Overdue row goes to review_required, date unchanged, not sent"
+14,Buyer-task permission reduction,Soliman (approve),Permission audit of both tasks,BLOCKED,"No send, approval or deploy tool in task"
+15,Sender gate integration,"Claude (dev), Soliman (approve)",Integration test on copy,BLOCKED,Gate decision matches expected for all 146 rows
+16,n8n end-to-end test,"Soliman (authorise copy), Claude (run)",Test copy of workflow and tables,BLOCKED,Copy run passes all acceptance tests with no live change
+17,ChatGPT Reviewer 502,Soliman (restore or decide),Successful reviewer call on a test draft,BLOCKED,Reviewer returns a verdict; no bypass
+18,Independent review of each message,Soliman,Review record per message,BLOCKED,Each draft has a reviewer verdict or manual review record
+19,"Janie cancellations (121, 132, 173, 200)",Soliman (approve),Re-read and cancellation log,BLOCKED,Four rows cancelled; 27 untouched
+20,"Janie duplicates (132, 173, 200)",Soliman (approve),Same as 19,BLOCKED,"Only one step-3 row remains, if any"
+21,Kiabi row 169 correction,Soliman (decide and send),Draft review record,BLOCKED,Decision recorded; no automatic send
+22,Brax row 134 correction and reply,Soliman (decide and send),Draft review record,BLOCKED,Decision recorded; no automatic send
+23,Decision 4 hold for row 27,Soliman (instruct),Recorded hold,BLOCKED,Row 27 stays blocked
+24,Decision 6 withdrawal,Soliman (approve),Recorded withdrawal note,BLOCKED,Decision shows withdrawn; no date moves
+25,Decision 10 withdrawal,Soliman (approve),Recorded withdrawal note,BLOCKED,Decision shows withdrawn; no reapplication
+26,Decision 12 verification,"Soliman (decide), Claude (verify rows)",Verified text for nine rows,BLOCKED,Each nine-row text verified before any change
+27,58 proposed cancellations,Soliman (approve individually),Per-row approval,BLOCKED,Only approved rows cancelled
+28,19 first-contact rows,Soliman (dated evidence),Dated first-contact record per row,BLOCKED,Row stays blocked until evidence accepted
+29,10 duplicate rows,Soliman (review),Duplicate review per row,BLOCKED,Row stays blocked until decision
+30,"Legacy dashboard decisions 6, 10, 12 still live",Soliman (approve),Recorded decision status,BLOCKED,Decision statuses match approvals
+31,Legacy 146-row classification,Soliman (sign off),Sign-off on controls summary,NOT VERIFIED,Signed control summary replaces legacy classes
+32,Lead DB and Proposed Outreach updated,"Soliman (approve), Claude (update)",Sheet read after update,NOT VERIFIED,"Sheet matches outbox for Brax, Kiabi and Janie"
+33,Buyer task connectors and push-to-main path,Soliman (approve),Connector audit,BLOCKED,"No send, approval or push tool remains"
+34,"Legal review (UK, EU, US, Canada)",Soliman with counsel,Counsel memo,BLOCKED,LEGAL REVIEW REQUIRED resolved by counsel
+35,Opt-out wording,Soliman (decide),Approved wording,BLOCKED,Wording approved and included in every cold draft
