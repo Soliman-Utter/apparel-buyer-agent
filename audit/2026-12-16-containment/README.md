@@ -115,3 +115,11 @@ Status: the Sender stays paused. No live workflow, outbox row, date, task, conne
 - PHASE11_DASHBOARD_DECISIONS_6_10_11_12.md (live state, withdrawal options)
 - PHASE11_N8N_TEST_COPY_PLAN.md (plan only)
 - PHASE11_CHATGPT_REVIEWER_502_INVESTIGATION.md
+
+## Phase 12 (16 Dec 2026)
+- PHASE12_REPORT.md (main report)
+- PHASE12_JANIE_JACK_DECISION_PROPOSAL.md (proposed, not created)
+- PHASE12_DECISIONS_6_10_11_12_CONTAINMENT.md
+- PHASE12_ROW27_CONFLICT_NOTE.md
+- PHASE12_N8N_TEST_COPY_TECHNICAL_PLAN.md
+- PHASE12_REVIEWER_502_DIAGNOSIS.md
