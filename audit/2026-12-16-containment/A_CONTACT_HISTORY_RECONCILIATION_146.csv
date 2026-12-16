@@ -1,0 +1,147 @@
+row_id,company,step_label,history_source,sent_rows_matched,decision
+22,JoJo Maman Bébé,2,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+25,Deux par Deux,2,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+27,Janie and Jack,reply-out_of_office,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+56,Mayoral,followup,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+60,Wax London,Email 3,SENT_HISTORY_ONLY,2,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+61,Universal Works,Email 3,SENT_HISTORY_ONLY,2,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+62,Mayoral,greeting,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+64,SDV Partners (SDV Trading Dhaka),greeting,EXCEL_DATED_CONTACT,0,DUPLICATE: company has dated contact in Excel (blocked)
+66,Molis & Co,greeting,EXCEL_DATED_CONTACT,0,DUPLICATE: company has dated contact in Excel (blocked)
+67,Quelton,greeting,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+77,DUER (Duer Performance Inc.),2,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+78,DUER (Duer Performance Inc.),3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+80,Destination XL Group (DXL Big + Tall),2,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+81,Destination XL Group (DXL Big + Tall),3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+83,Faherty Brand,2,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+84,Faherty Brand,3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+86,La Maison Simons,2,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+87,La Maison Simons,3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+89,GALLS LLC,2,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+90,GALLS LLC,3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+92,Quince (Last Brand Inc.),2,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+93,Quince (Last Brand Inc.),3,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+95,Vineyard Vines,2,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+96,Vineyard Vines,3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+98,J.Jill Inc.,2,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+99,J.Jill Inc.,3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+100,Caulfeild Apparel Group (HANK.),1,EXCEL_DATED_CONTACT,0,DUPLICATE: company has dated contact in Excel (blocked)
+101,Caulfeild Apparel Group (HANK.),2,EXCEL_DATED_CONTACT,0,DUPLICATE: company has dated contact in Excel (blocked)
+102,Caulfeild Apparel Group (HANK.),3,EXCEL_DATED_CONTACT,0,DUPLICATE: company has dated contact in Excel (blocked)
+103,Molis & Co,greeting,EXCEL_DATED_CONTACT,0,DUPLICATE: company has dated contact in Excel (blocked)
+108,SiATEX (BD) Ltd,2,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+109,Ehsan Garments and Moonlight Garments (Khaled Group),2,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+110,Warptex Bangladesh Ltd,2,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+111,Mayoral,greeting,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+113,ME+EM,2,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+115,Jigsaw,2,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+116,Seasalt Cornwall,2,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+117,Betty Barclay Group,2,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+118,Oui (Oui Gruppe GmbH & Co. KG),2,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+119,White Stuff,2,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+120,Hush,2,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+121,Janie and Jack,2,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+123,Jigsaw,3,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+124,ME+EM,3,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+125,Hush,3,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+126,Oui (Oui Gruppe GmbH & Co. KG),3,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+127,Betty Barclay Group,3,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+128,Seasalt Cornwall,3,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+129,White Stuff,3,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+130,JoJo Maman Bébé,3,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+131,Deux par Deux,3,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+132,Janie and Jack,3,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+135,SiATEX (BD) Ltd,2,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+136,Ehsan Garments and Moonlight Garments (Khaled Group),2,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+137,Warptex Bangladesh Ltd,2,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+139,Lager 157,2,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+140,Lager 157,3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+142,PME Legend (Just Brands),2,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+143,PME Legend (Just Brands),3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+145,MAC Jeans (MAC Mode GmbH & Co. KGaA),2,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+146,MAC Jeans (MAC Mode GmbH & Co. KGaA),3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+148,MR MARVIS,2,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+149,MR MARVIS,3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+151,Nudie Jeans,2,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+152,Nudie Jeans,3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+154,FatFace,2,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+155,FatFace,3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+157,Mayoral,greeting,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+158,SDV Partners (SDV Trading Dhaka),greeting,EXCEL_DATED_CONTACT,0,DUPLICATE: company has dated contact in Excel (blocked)
+159,Molis & Co,greeting,EXCEL_DATED_CONTACT,0,DUPLICATE: company has dated contact in Excel (blocked)
+160,Quelton,greeting,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+161,JoJo Maman Bébé,2,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+162,Deux par Deux,2,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+163,Lager 157,1,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+164,PME Legend (Just Brands),1,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+165,MR MARVIS,1,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+166,MAC Jeans (MAC Mode GmbH & Co. KGaA),1,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+167,Nudie Jeans,1,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+168,FatFace,1,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+170,Betty Barclay Group,2,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+171,MAC Jeans (MAC Mode GmbH & Co. KGaA),2,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+172,Oui (Oui Gruppe GmbH & Co. KG),2,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+173,Janie and Jack,3,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+174,Destination XL Group (DXL Big + Tall),3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+175,GALLS LLC,3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+176,J.Jill Inc.,3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+177,DUER (Duer Performance Inc.),3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+178,Faherty Brand,3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+179,La Maison Simons,3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+180,Quince (Last Brand Inc.),3,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+181,Vineyard Vines,3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+182,Caulfeild Apparel Group (HANK.),3,EXCEL_DATED_CONTACT,0,DUPLICATE: company has dated contact in Excel (blocked)
+183,Mayoral,greeting,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+184,Jigsaw,3,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+185,ME+EM,3,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+186,Hush,3,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+187,Oui (Oui Gruppe GmbH & Co. KG),3,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+188,Betty Barclay Group,3,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+189,Seasalt Cornwall,3,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+190,White Stuff,3,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+191,SiATEX,2,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+192,Ehsan/Moonlight,2,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+193,Warptex,2,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+194,Lager 157,3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+195,PME Legend,3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+196,MAC Jeans,3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+197,MR MARVIS,3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+198,Nudie Jeans,3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+199,FatFace,3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+200,Janie and Jack,3,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+201,DXL,3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+202,GALLS,3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+203,J.Jill,3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+204,Mayoral,followup,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+205,Wax London,Email 3,SENT_HISTORY_ONLY,2,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+206,Universal Works,Email 3,SENT_HISTORY_ONLY,2,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+207,SiATEX,2,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+208,Ehsan/Moonlight,2,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+209,Warptex,2,SENT_HISTORY_ONLY,1,HISTORY FOUND: prior send in sent table (limits apply; not reconciled to Excel)
+210,Paul Fredrick,2,EXCEL_DATED_CONTACT,0,DUPLICATE: company has dated contact in Excel (blocked)
+211,DUER,1,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+212,Faherty,1,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+213,Simons,1,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+214,GALLS,1,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+215,Vineyard Vines,1,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+216,J.Jill,1,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+217,Lager 157,1,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+218,PME Legend,1,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+219,MAC Jeans,1,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+220,MR MARVIS,1,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+221,Nudie Jeans,1,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+222,FatFace,1,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+224,Faherty,2,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+225,Simons,2,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+226,GALLS,2,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+227,J.Jill,2,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+228,Lager 157,2,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+229,PME Legend,2,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+230,MR MARVIS,2,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+231,MAC Jeans,2,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+232,Faherty,3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+234,GALLS,3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+235,J.Jill,3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+236,PME Legend,1,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+237,PME Legend,2,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
+238,PME Legend,3,NO_HISTORY_FOUND,0,"UNRECONCILED: no history in Excel, sent table or reply table (blocked)"
