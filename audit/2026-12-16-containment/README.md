@@ -123,3 +123,11 @@ Status: the Sender stays paused. No live workflow, outbox row, date, task, conne
 - PHASE12_ROW27_CONFLICT_NOTE.md
 - PHASE12_N8N_TEST_COPY_TECHNICAL_PLAN.md
 - PHASE12_REVIEWER_502_DIAGNOSIS.md
+
+## Phase 13 (16 Dec 2026)
+- PHASE13_REPORT.md (main report)
+- PHASE13_A_DECISIONS_6_10_11_12_PROCEDURE.md (approval required)
+- PHASE13_SCHEDULED_TASKS_REVIEW.md
+- PHASE13_B_JANIE_DECISION_PREFLIGHT.md (approval required)
+- PHASE13_D_REVIEWER_INVESTIGATION_AND_TEST_PROPOSAL.md (approval required)
+- PHASE13_E_N8N_UNCERTAINTIES.md
